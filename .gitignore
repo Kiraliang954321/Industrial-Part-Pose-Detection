@@ -28,3 +28,7 @@ runs/
 *.pfx
 .secrets/
 credentials*.json
+
+# Research paper PDFs and publisher full-text archive: local only
+/docs/references/pdfs/
+/docs/references/fulltext/

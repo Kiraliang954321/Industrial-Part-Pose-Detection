@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-10-10",
+  "source": "用户上传的 文本1(1).txt",
+  "notes": [
+    "仅真实PDF/XML被记录为已下载",
+    "下载的全文仅供本地研究，不通过公开Git仓库分发"
+  ],
+  "items": [
+    {
+      "id": "P01",
+      "type": "paper",
+      "title": "基于目标检测的片式极性元器件自动识别与动态抓取技术",
+      "year": 2026,
+      "doi": "10.12060/j.issn.1000-7202.2026.01.06",
+      "url": "https://yhjcjs.spacejournal.cn/article/doi/10.12060/j.issn.1000-7202.2026.01.06",
+      "download_url": "https://www.spacejournal.cn/hwyjggc/cn/article/pdf/preview/10.12060/j.issn.1000-7202.2026.01.06.pdf",
+      "status": "verified_download",
+      "local_path": "pdfs/papers/2026_Chip_Polar_Components_YOLOv8.pdf",
+      "bytes": 2462850,
+      "pages": 9,
+      "sha256": "489b4f3323e217e288fb651bbc18c569de1314629c23d7f9aca179f89ba6fd6a"
+    },
+    {
+      "id": "P02",
+      "type": "paper",
+      "title": "基于YOLOX-FA的油泵组件目标朝向检测算法",
+      "year": 2025,
+      "doi": "10.14107/j.cnki.kzgc.20220723",
+      "url": "https://doi.org/10.14107/j.cnki.kzgc.20220723",
+      "status": "bibliographic_only_fulltext_unavailable",
+      "local_path": null
+    },
+    {
+      "id": "P03",
+      "type": "paper",
+      "title": "Comparative Analysis of Oriented and Horizontal Bounding-Box Detectors for Multi-Class Industrial Screw Inspection with End-to-End Web Deployment",
+      "year": 2026,
+      "doi": "10.1109/INFINITYS69204.2026.11666279",
+      "url": "https://ieeexplore.ieee.org/document/11666279",
+      "status": "bibliographic_only_no_public_pdf_found",
+      "local_path": null
+    },
+    {
+      "id": "P04",
+      "type": "paper",
+      "title": "Deep Learning-Based Localization and Orientation Estimation of Pedicle Screws in Spinal Fusion Surgery",
+      "year": 2024,
+      "doi": "10.13004/kjnt.2024.20.e17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249586/",
+      "download_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11249586/fullTextXML",
+      "status": "verified_fulltext_xml",
+      "license": "CC BY-NC 4.0",
+      "local_path": "fulltext/2024_Pedicle_Screw_YOLOv8_OBB.xml",
+      "bytes": 78914,
+      "sha256": "be6ba51e7eace4cc4740cbeb6ab5748c247bf334f458c06c22c9c6daf5cc0174",
+      "note": "Publisher PDF download returned JS/Cookie landing page; fake PDF removed"
+    },
+    {
+      "id": "PT01",
+      "type": "patent",
+      "title": "一种油泵端盖机器视觉检测装置",
+      "number": "CN220019421U",
+      "url": "https://patentimages.storage.googleapis.com/42/1e/67/6e956ab75ce5f1/CN220019421U.pdf",
+      "status": "verified_download",
+      "local_path": "pdfs/patents/CN220019421U_Oil_Pump_End_Cover.pdf",
+      "bytes": 289864,
+      "pages": 8,
+      "sha256": "786cf37509f98068a00380af16a4674fc7031af69ecb75801639a13347b19df0"
+    },
+    {
+      "id": "PT02",
+      "type": "patent",
+      "title": "一种满球轴承自动组装设备",
+      "number": "CN112548563A",
+      "url": "https://patentimages.storage.googleapis.com/f9/83/53/ef4d7210a4bf0d/CN112548563A.pdf",
+      "status": "verified_download",
+      "local_path": "pdfs/patents/CN112548563A_Full_Ball_Bearing.pdf",
+      "bytes": 2359997,
+      "pages": 18,
+      "sha256": "128c7a221457c00d6f6b7170ed65f202dbcc641aae5ee26c85141ef3293ac864"
+    },
+    {
+      "id": "C01",
+      "type": "industry_case",
+      "title": "Banner：增压器零部件装配与垫片正反面",
+      "url": "http://c.gongkong.com/banner/a110125.html",
+      "status": "user_supplied_link_unverified",
+      "local_path": null
+    },
+    {
+      "id": "C02",
+      "type": "industry_case",
+      "title": "超高速变速自行车链条片实时视觉筛选方案",
+      "url": "https://www.china-vision.org/cases-detail/231022.html",
+      "status": "user_supplied_link_unverified",
+      "local_path": null
+    },
+    {
+      "id": "C03",
+      "type": "industry_case",
+      "title": "Keyence：识别齿轮安装正反",
+      "url": "https://www.keyence.com.cn/products/sensor/vision-sensor/iv4/applications/",
+      "status": "official_page_verified",
+      "local_path": null
+    },
+    {
+      "id": "C04",
+      "type": "technical_guide",
+      "title": "Ultralytics：Assembly Verification and Error-Proofing with Computer Vision",
+      "url": "https://www.ultralytics.com/blog/computer-vision-assembly-verification-error-proofing",
+      "status": "official_page_verified",
+      "local_path": null
+    },
+    {
+      "id": "C05",
+      "type": "industry_case",
+      "title": "博图AI：光伏接线盒无序上料与正反朝向判定",
+      "url": "https://www.gongkong.com/article/202605/Vision-Gripping",
+      "status": "industry_page_verified",
+      "local_path": null
+    }
+  ]
+}
