@@ -2,6 +2,13 @@
 
 **FlexPose-YOLO — 面向柔性流水线的低成本工业零件正反面与姿态检测研究原型**
 
+## 目录导航（课程项目与历史归档分层）
+
+| 分层 | 包含位置 | 说明 |
+| --- | --- | --- |
+| **当前课程桌面机械臂活跃区** | [desktop_arm/](desktop_arm/README.md)、[bearing_replay/](src/yolo_conveyor/bearing_replay)、[run_bearing_replay.py](scripts/run_bearing_replay.py)、[桌面机械臂指南](docs/design-docs/printed_arm_demo_v1.md)、[轴承回放说明](docs/design-docs/bearing_replay.md)、[docs/deliverables/](docs/deliverables/) | 机械臂未就绪时用于纯软件闭环回放、未来真机适配器/固件开发与课程文档交付；实拍采集与标注入口为 `scripts/capture_phone.py`、`annotate_obb.py`、`qa_annotations.py`、`build_project_dataset.py` |
+| **历史只读冻结归档（请勿移动或改写）** | `src/yolo_conveyor/` 下的仿真子包（`simulation/`、`orientation/`、`line/`、`held/`、`held_recheck/`、`annular/`、`datum_pose/`、`pose_cell/`、`active_pose/`、`keyed_cell/`）、对应冻结 `scripts/*.py`、[docs/handoff/](docs/handoff/README.md)、[离线预览页](docs/previews/index.html)、`docs/data/*_protocol_v1.json` | 受 9 份冻结协议与 SHA256 清单约束，可通过 `py -3 scripts/verify_handoff.py` 校验完整性 |
+
 当前主线已推进到 **A5 视觉摆正与键／销实体配合仿真**。首次接手请从[成果总览与运行指南](docs/handoff/README.md)开始，查看每阶段完成内容、指标分母、环境、模型材料和下一位 Agent 的阅读顺序。
 
 **克隆后即可预览。** 仓库附带[九段演示目录](docs/previews/README.md)、可离线打开的[预览页](docs/previews/index.html)及[原始评价汇总](docs/handoff/evidence/)。在根目录运行 `py -3 scripts/verify_handoff.py` 可校验公开材料和冻结源码。完整视觉重放所需的权重与实验归档见接手指南。
