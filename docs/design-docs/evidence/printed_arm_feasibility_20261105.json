@@ -1,0 +1,1210 @@
+{
+  "scope": "DESIGN_ONLY_IDEAL_KINEMATICS",
+  "weight": "yolo26n-obb.pt",
+  "sha256": "6f51c78197aacda4a33be77294065a9001675fb893f56227a179731b53dbd2b0",
+  "environment": {
+    "python": "3.10.11",
+    "torch": "2.6.0+cu124",
+    "ultralytics": "8.4.165",
+    "cv2": "5.0.0",
+    "device": "0",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "native_names": {
+    "0": "plane",
+    "1": "ship",
+    "2": "storage tank",
+    "3": "baseball diamond",
+    "4": "tennis court",
+    "5": "basketball court",
+    "6": "ground track field",
+    "7": "harbor",
+    "8": "bridge",
+    "9": "large vehicle",
+    "10": "small vehicle",
+    "11": "helicopter",
+    "12": "roundabout",
+    "13": "soccer ball field",
+    "14": "swimming pool"
+  },
+  "native": [
+    {
+      "image": "data/captures/20260930T012956746542Z-7575755ab38741b8a8691f41751eb229/front/000001.jpg",
+      "sha256": "31190e752383a41fd2e00af01c8ed0e520854def8ae77036b957939364342b2b",
+      "detections": [
+        "baseball diamond"
+      ],
+      "permitted": false
+    },
+    {
+      "image": "data/captures/20260930T012956746542Z-7575755ab38741b8a8691f41751eb229/front/000002.jpg",
+      "sha256": "95f6e2a354dd1601e3bdaea27f68ea990976faa2efbd09e7f671656fcac399e3",
+      "detections": [
+        "baseball diamond",
+        "ship"
+      ],
+      "permitted": false
+    },
+    {
+      "image": "data/captures/20260930T012956746542Z-7575755ab38741b8a8691f41751eb229/front/000003.jpg",
+      "sha256": "abf7b7f32ff3385f6ea36208d45e89d26e9c74e345245cdaedb2a404ac991a29",
+      "detections": [
+        "baseball diamond"
+      ],
+      "permitted": false
+    },
+    {
+      "image": "data/captures/20260930T012956746542Z-7575755ab38741b8a8691f41751eb229/back/000001.jpg",
+      "sha256": "776b92a0fa33644d31286908b752152cc04f5ad612586d4f405f4b48c9262a37",
+      "detections": [
+        "baseball diamond",
+        "ship",
+        "ship",
+        "ship"
+      ],
+      "permitted": false
+    },
+    {
+      "image": "data/captures/20260930T012956746542Z-7575755ab38741b8a8691f41751eb229/back/000002.jpg",
+      "sha256": "9406fdd7699004aef2363ede4187194d4614e2f733f404511d2b3a1113a99ee0",
+      "detections": [
+        "baseball diamond"
+      ],
+      "permitted": false
+    },
+    {
+      "image": "data/captures/20260930T012956746542Z-7575755ab38741b8a8691f41751eb229/back/000003.jpg",
+      "sha256": "76063cf2365b4ca6f08ee78e03ec1534b56bef26d70f4a0e5e45dbac94ce027d",
+      "detections": [
+        "ship",
+        "ship",
+        "ship",
+        "ship",
+        "ship"
+      ],
+      "permitted": false
+    }
+  ],
+  "rows": [
+    {
+      "case": "bearing_ok",
+      "expected": "PASS",
+      "decision": "PASS",
+      "reason": "qualified",
+      "actions": [],
+      "observations": [
+        {
+          "ids": [
+            0,
+            1,
+            2
+          ],
+          "hashes": [
+            "57427f149fbc591c1970e86fd1efbb3c0049933ac6f131efb8dcf0d3b24321b1",
+            "f4f3162d948a7b074d36d6b1660c162da69f2ee04a5b068794490688658a4bb0",
+            "f72da2c732d029de58fcc5b9ac2ddff973710571613ac229ffffd4fecad174e5"
+          ],
+          "readings": [
+            {
+              "part": "bearing",
+              "face": "front",
+              "similarity": 0.99933,
+              "margin": 0.01054,
+              "reason": "ok"
+            },
+            {
+              "part": "bearing",
+              "face": "front",
+              "similarity": 0.99988,
+              "margin": 0.01168,
+              "reason": "ok"
+            },
+            {
+              "part": "bearing",
+              "face": "front",
+              "similarity": 0.99979,
+              "margin": 0.01092,
+              "reason": "ok"
+            }
+          ]
+        }
+      ],
+      "final_truth": {
+        "face": "front",
+        "yaw": 73,
+        "pose_ok": true
+      },
+      "matches": true
+    },
+    {
+      "case": "bearing_flip",
+      "expected": "PASS",
+      "decision": "PASS",
+      "reason": "qualified",
+      "actions": [
+        {
+          "action": "flip",
+          "pre_j2": 0,
+          "final_j2": 0,
+          "j3_travel": 180,
+          "delta": 0,
+          "stages": [
+            "align_above",
+            "lower",
+            "grip",
+            "lift",
+            "flip",
+            "place",
+            "release",
+            "park"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "ids": [
+            100,
+            101,
+            102
+          ],
+          "hashes": [
+            "a8f725f1eb863774c84990e718e614e7f7ed5ca53f570e0a86ad35135ade4cd4",
+            "8a16fe92aad7d8391d6a349300004ef89ae6bc83043614bd2cb4bda96bc41000",
+            "b9a3cac3bcda64ec8b4525e28979a049503f5233223323e586ffab0ff5969f34"
+          ],
+          "readings": [
+            {
+              "part": "bearing",
+              "face": "back",
+              "similarity": 0.99993,
+              "margin": 0.00995,
+              "reason": "ok"
+            },
+            {
+              "part": "bearing",
+              "face": "back",
+              "similarity": 0.99988,
+              "margin": 0.00945,
+              "reason": "ok"
+            },
+            {
+              "part": "bearing",
+              "face": "back",
+              "similarity": 0.99989,
+              "margin": 0.01021,
+              "reason": "ok"
+            }
+          ]
+        },
+        {
+          "ids": [
+            103,
+            104,
+            105
+          ],
+          "hashes": [
+            "d9a611e93bb6756d1cebdbd7437ad301dd03ea58fe021d89a2d5cc55a3d027d8",
+            "1c41185a650aa0df88c63f2871a8ab5b41f89ae7b863aabee6378ee15681baef",
+            "a060bd0e4c4751e1d4062bb2a723940d1da3b2421b7c374a4490fb74b3dca8ed"
+          ],
+          "readings": [
+            {
+              "part": "bearing",
+              "face": "front",
+              "similarity": 0.99987,
+              "margin": 0.01206,
+              "reason": "ok"
+            },
+            {
+              "part": "bearing",
+              "face": "front",
+              "similarity": 0.99993,
+              "margin": 0.01241,
+              "reason": "ok"
+            },
+            {
+              "part": "bearing",
+              "face": "front",
+              "similarity": 0.99973,
+              "margin": 0.01234,
+              "reason": "ok"
+            }
+          ]
+        }
+      ],
+      "final_truth": {
+        "face": "front",
+        "yaw": 23.0,
+        "pose_ok": true
+      },
+      "matches": true
+    },
+    {
+      "case": "bearing_stuck",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "reason": "failed_recheck",
+      "actions": [
+        {
+          "action": "flip",
+          "pre_j2": 0,
+          "final_j2": 0,
+          "j3_travel": 180,
+          "delta": 0,
+          "stages": [
+            "align_above",
+            "lower",
+            "grip",
+            "lift",
+            "flip",
+            "place",
+            "release",
+            "park"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "ids": [
+            200,
+            201,
+            202
+          ],
+          "hashes": [
+            "058f9f8d7d44d0aac98e0f5be4bf0faa972162a867d571c2531a8425f936db60",
+            "e9e5f2081d2a86c6117e26bb7cf58769c384245a54e57e4fa5e5dc61980fc561",
+            "08170bfcf8e790e6c623c67f6896292964ad307c737879a3c5720a76a9fa683a"
+          ],
+          "readings": [
+            {
+              "part": "bearing",
+              "face": "back",
+              "similarity": 0.9998,
+              "margin": 0.00978,
+              "reason": "ok"
+            },
+            {
+              "part": "bearing",
+              "face": "back",
+              "similarity": 0.99975,
+              "margin": 0.00962,
+              "reason": "ok"
+            },
+            {
+              "part": "bearing",
+              "face": "back",
+              "similarity": 0.99977,
+              "margin": 0.00987,
+              "reason": "ok"
+            }
+          ]
+        },
+        {
+          "ids": [
+            203,
+            204,
+            205
+          ],
+          "hashes": [
+            "6171f721bc1c427e9f350a90bf4f4eeaaadfc6397a295c097df5a4949916cee4",
+            "c0b0cfaeddcd0c50a6a1c100c750f4bccc16b461e1fd453a276d77b97bbf8518",
+            "433ceaf1157bbf9772371128c48d06e1c35072fc20f152cbde6d304afaeed9a4"
+          ],
+          "readings": [
+            {
+              "part": "bearing",
+              "face": "back",
+              "similarity": 0.99975,
+              "margin": 0.00922,
+              "reason": "ok"
+            },
+            {
+              "part": "bearing",
+              "face": "back",
+              "similarity": 0.99976,
+              "margin": 0.00969,
+              "reason": "ok"
+            },
+            {
+              "part": "bearing",
+              "face": "back",
+              "similarity": 0.99983,
+              "margin": 0.01001,
+              "reason": "ok"
+            }
+          ]
+        }
+      ],
+      "final_truth": {
+        "face": "back",
+        "yaw": 47,
+        "pose_ok": false
+      },
+      "matches": true
+    },
+    {
+      "case": "empty",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "reason": "instance_count",
+      "actions": [],
+      "observations": [
+        {
+          "ids": [
+            300,
+            301,
+            302
+          ],
+          "hashes": [
+            "9b20f0f886ea8ca2d1200d27195911e6e1ecff9e54fc4c8ee0bea3684df41339",
+            "743792c0325f8f93591ce4a662fb87d61774d27b5e070ada6fcbbc545c8d4273",
+            "5e6c2b8e6672f001ada1064a3ddc6c63386f7f68d31f56db1733197e10bb6e67"
+          ],
+          "readings": [
+            {
+              "reason": "instance_count"
+            },
+            {
+              "reason": "instance_count"
+            },
+            {
+              "reason": "instance_count"
+            }
+          ]
+        }
+      ],
+      "final_truth": {
+        "face": "front",
+        "yaw": 0,
+        "pose_ok": false
+      },
+      "matches": true
+    },
+    {
+      "case": "two",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "reason": "instance_count",
+      "actions": [],
+      "observations": [
+        {
+          "ids": [
+            400,
+            401,
+            402
+          ],
+          "hashes": [
+            "90c91a8c0f98868d24e2b6856afba939982048eec6b78f4d5d98de4f283fe693",
+            "89a93967957f420c15559897ebe6632665ae9c43300d8695611cba50cd1cd35d",
+            "e7c32898f94af928dbeacebfcbdcc596387c10b685488444203562483423d747"
+          ],
+          "readings": [
+            {
+              "reason": "instance_count"
+            },
+            {
+              "reason": "instance_count"
+            },
+            {
+              "reason": "instance_count"
+            }
+          ]
+        }
+      ],
+      "final_truth": {
+        "face": "back",
+        "yaw": 0,
+        "pose_ok": false
+      },
+      "matches": true
+    },
+    {
+      "case": "off_center",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "reason": "outside_pick_zone",
+      "actions": [],
+      "observations": [
+        {
+          "ids": [
+            500,
+            501,
+            502
+          ],
+          "hashes": [
+            "472e6846208d1b2612401e9426bb84c33db4b7ebc2ccdf4c403d07dbf38ebc71",
+            "a619fa1e9b4910f33c3c267a2ad5b22423ede9722f2afcabc85a8af4c76d2409",
+            "971288d83bf3c69de2bd25db0a0b9cd3f74dafc045dfa427aa9c955076ae1a9c"
+          ],
+          "readings": [
+            {
+              "reason": "outside_pick_zone"
+            },
+            {
+              "reason": "outside_pick_zone"
+            },
+            {
+              "reason": "outside_pick_zone"
+            }
+          ]
+        }
+      ],
+      "final_truth": {
+        "face": "front",
+        "yaw": 0,
+        "pose_ok": false
+      },
+      "matches": true
+    },
+    {
+      "case": "pcb_ok",
+      "expected": "PASS",
+      "decision": "PASS",
+      "reason": "qualified",
+      "actions": [],
+      "observations": [
+        {
+          "ids": [
+            600,
+            601,
+            602
+          ],
+          "hashes": [
+            "e33720d65b95181697d4b18b361110a41d95457b75d20cd38576f8a14607732f",
+            "ba194e4ed88802979b3bf4946aebfa0fe5eb3246b4c851b270fa7530a0d47c26",
+            "db2bbdcdba70ccbdc59606eba9a3a5ba3850a3b56d1c9de87b109c9e5f7cf185"
+          ],
+          "readings": [
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99964,
+              "margin": 0.01671,
+              "grip": 0.0,
+              "yaw": 0.0,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99975,
+              "margin": 0.01666,
+              "grip": 0.0,
+              "yaw": 0.0,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99977,
+              "margin": 0.01527,
+              "grip": 0.0,
+              "yaw": 0.0,
+              "reason": "ok"
+            }
+          ]
+        }
+      ],
+      "final_truth": {
+        "face": "front",
+        "yaw": 0,
+        "pose_ok": true
+      },
+      "matches": true
+    },
+    {
+      "case": "pcb_turn",
+      "expected": "PASS",
+      "decision": "PASS",
+      "reason": "qualified",
+      "actions": [
+        {
+          "action": "turn",
+          "pre_j2": 32.01,
+          "final_j2": 0.00999999999999801,
+          "j3_travel": 0,
+          "delta": -32,
+          "stages": [
+            "align_above",
+            "lower",
+            "grip",
+            "lift",
+            "turn",
+            "place",
+            "release",
+            "park"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "ids": [
+            700,
+            701,
+            702
+          ],
+          "hashes": [
+            "243253c4159292cca53f02d87fb43c669fef22c6a284c5f5ef34ec7af27fb535",
+            "b20b47a882dc61d0a71d34be55c5e4c556e8bdb2653bf96907f9082fb0d05899",
+            "3158c9f9657a200f3fcd3ced670d2cdd7c0594578500a0ad492c8c8998868990"
+          ],
+          "readings": [
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99858,
+              "margin": 0.03442,
+              "grip": 32.01,
+              "yaw": 32.03,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99909,
+              "margin": 0.0309,
+              "grip": 32.01,
+              "yaw": 32.03,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99889,
+              "margin": 0.03278,
+              "grip": 32.01,
+              "yaw": 31.96,
+              "reason": "ok"
+            }
+          ]
+        },
+        {
+          "ids": [
+            703,
+            704,
+            705
+          ],
+          "hashes": [
+            "87cc793b79e113a2e7df2e165b214573c46e090c249ecc8b22b4b305c1ff25c3",
+            "85c0018eef13bda75d93012b047c2c1fb55dae9fd7a4442c5a5c3162acc5cc09",
+            "7a6a6e1cbccb13757ef7616640583e3afb0734b28a2217ae375aa64daccadefd"
+          ],
+          "readings": [
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99788,
+              "margin": 0.01721,
+              "grip": 1.4,
+              "yaw": 0.9,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99838,
+              "margin": 0.01583,
+              "grip": 1.4,
+              "yaw": 0.88,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99827,
+              "margin": 0.01606,
+              "grip": 1.4,
+              "yaw": 0.96,
+              "reason": "ok"
+            }
+          ]
+        }
+      ],
+      "final_truth": {
+        "face": "front",
+        "yaw": 1.4000000000000057,
+        "pose_ok": true
+      },
+      "matches": true
+    },
+    {
+      "case": "pcb_flip_turn",
+      "expected": "PASS",
+      "decision": "PASS",
+      "reason": "qualified",
+      "actions": [
+        {
+          "action": "flip",
+          "pre_j2": -26.57,
+          "final_j2": -26.57,
+          "j3_travel": 180,
+          "delta": 0,
+          "stages": [
+            "align_above",
+            "lower",
+            "grip",
+            "lift",
+            "flip",
+            "place",
+            "release",
+            "park"
+          ]
+        },
+        {
+          "action": "turn",
+          "pre_j2": -25.14,
+          "final_j2": -0.14000000000000057,
+          "j3_travel": 0,
+          "delta": 25,
+          "stages": [
+            "align_above",
+            "lower",
+            "grip",
+            "lift",
+            "turn",
+            "place",
+            "release",
+            "park"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "ids": [
+            800,
+            801,
+            802
+          ],
+          "hashes": [
+            "52b8fe105042d21e056a63c31dd46519ec5ab461bcae7f7537710ff780e7706d",
+            "f0048169d82d03528099eb6a23325f42ed6c19e84ca0ad0d8b7f93ab58d997b4",
+            "8d9cb56d506ac121276e1b2090a72a84d9b703ba539300aae84464391420c119"
+          ],
+          "readings": [
+            {
+              "part": "pcb",
+              "face": "back",
+              "similarity": 0.99517,
+              "margin": 0.0067,
+              "grip": -26.57,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "back",
+              "similarity": 0.9957,
+              "margin": 0.00821,
+              "grip": -26.57,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "back",
+              "similarity": 0.99657,
+              "margin": 0.00956,
+              "grip": -26.57,
+              "reason": "ok"
+            }
+          ]
+        },
+        {
+          "ids": [
+            803,
+            804,
+            805
+          ],
+          "hashes": [
+            "50a20547453e552736586a2f0b81f741c36a0979a9f9de044454504d5928663a",
+            "9ee4a766ac3389527f630a42e41692e43b70247f9b050ba1809b304123d142c3",
+            "0396a678b418ad228878ac962915d165773a49f5f4cf617199e4340cd322310c"
+          ],
+          "readings": [
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99842,
+              "margin": 0.02313,
+              "grip": -25.14,
+              "yaw": -25.09,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99764,
+              "margin": 0.01528,
+              "grip": -25.11,
+              "yaw": -25.09,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99853,
+              "margin": 0.02153,
+              "grip": -25.11,
+              "yaw": -25.09,
+              "reason": "ok"
+            }
+          ]
+        },
+        {
+          "ids": [
+            806,
+            807,
+            808
+          ],
+          "hashes": [
+            "957cc04f591a5bd6212e0769f518addb7a71de2be7cb62469a9584f0b1c53f34",
+            "496cbce5a988136731c83adb1f688809237b7be70b156a92961520ff0cc767ba",
+            "4d9b493863e5a6e90667aba3754328f94925397a0f1cd706073be84b41a23b98"
+          ],
+          "readings": [
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99814,
+              "margin": 0.01667,
+              "grip": 1.27,
+              "yaw": 0.87,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99909,
+              "margin": 0.01376,
+              "grip": 1.25,
+              "yaw": 0.88,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99888,
+              "margin": 0.01369,
+              "grip": 1.25,
+              "yaw": 0.91,
+              "reason": "ok"
+            }
+          ]
+        }
+      ],
+      "final_truth": {
+        "face": "front",
+        "yaw": 1.2600000000000193,
+        "pose_ok": true
+      },
+      "matches": true
+    },
+    {
+      "case": "pcb_reversed",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "reason": "wrist_limit",
+      "actions": [],
+      "observations": [
+        {
+          "ids": [
+            900,
+            901,
+            902
+          ],
+          "hashes": [
+            "f91a35cddf9441d56019f7e9697e454f7f1a6b7b361049da99e9ea2f581deb5f",
+            "509268e3f001ae840d6a44c8bb707d26161553454d6561fa971866dafec8fc26",
+            "3fe7367ae575aa26fcdb79b90552d7ceff2f12d3326aafbfe77223c23b3b9123"
+          ],
+          "readings": [
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99836,
+              "margin": 0.01253,
+              "grip": 0.0,
+              "yaw": 180.0,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99817,
+              "margin": 0.01333,
+              "grip": 0.0,
+              "yaw": 180.0,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99576,
+              "margin": 0.00643,
+              "grip": 0.0,
+              "yaw": 180.0,
+              "reason": "ok"
+            }
+          ]
+        }
+      ],
+      "final_truth": {
+        "face": "front",
+        "yaw": 180,
+        "pose_ok": false
+      },
+      "matches": true
+    },
+    {
+      "case": "pcb_edge_limit",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "reason": "appearance_uncertain",
+      "actions": [],
+      "observations": [
+        {
+          "ids": [
+            1000,
+            1001,
+            1002
+          ],
+          "hashes": [
+            "b74c3ec128b923774e3408531d5731b5337b1ea708b1573c37c60793efbb3780",
+            "ac74e28506f9310589119c067ae56c7977fbc1d505ef825f607dac5876ab746f",
+            "e768fd26a9cefb1669a91b32a5b11857016b0fe53faa594aadf1cc67ef97b668"
+          ],
+          "readings": [
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99256,
+              "margin": 0.0021,
+              "reason": "appearance_uncertain"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99304,
+              "margin": 0.00267,
+              "reason": "appearance_uncertain"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.98996,
+              "margin": 0.00012,
+              "reason": "appearance_uncertain"
+            }
+          ]
+        }
+      ],
+      "final_truth": {
+        "face": "front",
+        "yaw": 78,
+        "pose_ok": false
+      },
+      "matches": true
+    },
+    {
+      "case": "pcb_hidden",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "reason": "port_hidden",
+      "actions": [],
+      "observations": [
+        {
+          "ids": [
+            1100,
+            1101,
+            1102
+          ],
+          "hashes": [
+            "310f56f167afc363f16d74474f8a48a9e651d1bbe7ed09691a982035286bc542",
+            "615dbc361bcfd42e567cc4a27f00bc0ce121812273de1029069a26f0e0612636",
+            "701862e74b737871718f683653d1221143a1cd778043a6bed8833282b852f129"
+          ],
+          "readings": [
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99703,
+              "margin": 0.01981,
+              "grip": 0.0,
+              "reason": "port_hidden"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99712,
+              "margin": 0.02179,
+              "grip": 0.0,
+              "reason": "port_hidden"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99683,
+              "margin": 0.01978,
+              "grip": 0.0,
+              "reason": "port_hidden"
+            }
+          ]
+        }
+      ],
+      "final_truth": {
+        "face": "front",
+        "yaw": 0,
+        "pose_ok": true
+      },
+      "matches": true
+    },
+    {
+      "case": "pcb_stale",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "reason": "stale",
+      "actions": [
+        {
+          "action": "turn",
+          "pre_j2": -34.0,
+          "final_j2": 0.0,
+          "j3_travel": 0,
+          "delta": 34,
+          "stages": [
+            "align_above",
+            "lower",
+            "grip",
+            "lift",
+            "turn",
+            "place",
+            "release",
+            "park"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "ids": [
+            1200,
+            1201,
+            1202
+          ],
+          "hashes": [
+            "6d79174cd7a356b72ab17a1e95a9cdf7dc78a4a33331205ce91956e58af537fb",
+            "1bd81925c3fde68a3dba2e89f031a585bd58cdc9ca99614c8530c242894c4a56",
+            "48e37a3bbd6b1e1ad5c64fd52691e67b4f590b4059b55b269ab7ba16d4ee2658"
+          ],
+          "readings": [
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99924,
+              "margin": 0.01893,
+              "grip": -34.0,
+              "yaw": -34.02,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99965,
+              "margin": 0.02328,
+              "grip": -34.0,
+              "yaw": -34.01,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99957,
+              "margin": 0.02096,
+              "grip": -33.98,
+              "yaw": -34.01,
+              "reason": "ok"
+            }
+          ]
+        },
+        {
+          "ids": [
+            1202,
+            1202,
+            1202
+          ],
+          "reason": "stale"
+        }
+      ],
+      "final_truth": {
+        "face": "front",
+        "yaw": 1.4000000000000057,
+        "pose_ok": true
+      },
+      "matches": true
+    },
+    {
+      "case": "pcb_turn_stuck",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "reason": "failed_recheck",
+      "actions": [
+        {
+          "action": "turn",
+          "pre_j2": 28.98,
+          "final_j2": -0.019999999999999574,
+          "j3_travel": 0,
+          "delta": -29,
+          "stages": [
+            "align_above",
+            "lower",
+            "grip",
+            "lift",
+            "turn",
+            "place",
+            "release",
+            "park"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "ids": [
+            1300,
+            1301,
+            1302
+          ],
+          "hashes": [
+            "c3aba912f13d93fae9d328335288ed943a8a423cf866a0d94f45ef9b5517a3ad",
+            "b4d3f42f161739b334c9e356e9a2548ba5322ba1ead07719ef372e77fa9a6c02",
+            "4da1eaa10196537bf58c90c0caa65afac46a3d9c2e24ec90c1e51b962386da38"
+          ],
+          "readings": [
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99812,
+              "margin": 0.03549,
+              "grip": 28.98,
+              "yaw": 29.15,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99858,
+              "margin": 0.03403,
+              "grip": 28.99,
+              "yaw": 29.02,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99795,
+              "margin": 0.03592,
+              "grip": 28.99,
+              "yaw": 29.1,
+              "reason": "ok"
+            }
+          ]
+        },
+        {
+          "ids": [
+            1303,
+            1304,
+            1305
+          ],
+          "hashes": [
+            "a136bbe3bdce4ef286dc14a4ce1f60df3f95c459d1dfddf771140d88bcb5ee74",
+            "478b70960a291f4a6566ab6378e42da933d2037031b1e018e84fdb9fdb63e5fb",
+            "a3fa407e92e6d25461b12bfaaebdc25e24ad62e9c77e1e318f7e9acfcca8097a"
+          ],
+          "readings": [
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99777,
+              "margin": 0.03662,
+              "grip": 29.05,
+              "yaw": 28.94,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99778,
+              "margin": 0.03687,
+              "grip": 28.97,
+              "yaw": 29.04,
+              "reason": "ok"
+            },
+            {
+              "part": "pcb",
+              "face": "front",
+              "similarity": 0.99874,
+              "margin": 0.03327,
+              "grip": 28.97,
+              "yaw": 29.16,
+              "reason": "ok"
+            }
+          ]
+        }
+      ],
+      "final_truth": {
+        "face": "front",
+        "yaw": 29,
+        "pose_ok": false
+      },
+      "matches": true
+    }
+  ],
+  "correct_cases": 14,
+  "total_cases": 14,
+  "round_pwm_replay": {
+    "source": "bearing_flip",
+    "reply": "PARKED",
+    "writes": 656,
+    "phase_endpoints_pin_us": [
+      [
+        3,
+        1300
+      ],
+      [
+        6,
+        1470
+      ],
+      [
+        3,
+        1700
+      ],
+      [
+        5,
+        2100
+      ],
+      [
+        3,
+        1300
+      ],
+      [
+        6,
+        1050
+      ],
+      [
+        3,
+        1700
+      ],
+      [
+        5,
+        900
+      ],
+      [
+        3,
+        1900
+      ]
+    ],
+    "gpio4_changed": false,
+    "scope": "software PWM capture, fixture calibration, no device"
+  },
+  "wrist_bounds_check": {
+    "pre": 45,
+    "delta": 30,
+    "end": 75,
+    "permitted": false
+  }
+}
