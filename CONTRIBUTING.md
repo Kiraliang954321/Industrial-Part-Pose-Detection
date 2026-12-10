@@ -2,7 +2,7 @@
 
 感谢你愿意参与这个项目。
 
-当前工业件主线已推进到 A5 键／销配合仿真。首次接手请阅读[成果总览与运行指南](docs/handoff/README.md)，其中包含离线预览、机械参考、视觉权重清单、历史协议迁移条件以及 Agent 的阅读顺序。公开材料可通过 `python scripts/verify_handoff.py` 校验。
+当前开发分为实体单机械臂与独立虚拟三机械臂 MAC-V1。首次接手先读 [README](README.md)、[AGENTS](AGENTS.md)、[双路线交接](docs/handoff/robot-workcells/README.md)，选择负责的模块并使用独立分支/工作树。历史 A5 等成果详见[历史交付](docs/handoff/README.md)，公开材料可通过 `python scripts/verify_handoff.py` 校验。
 
 本仓库当前采用 **V4.1a evidence-first** 开发方式：先冻结实验问题、数据协议和评价口径，再训练模型和报告结果。贡献应尽量保持可复现、可审查，不以“看起来效果不错”代替证据。
 

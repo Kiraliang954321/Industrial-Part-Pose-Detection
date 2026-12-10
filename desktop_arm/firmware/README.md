@@ -1,6 +1,16 @@
 # 单片机固件目录（`desktop_arm/firmware/`）
 
-本目录预留用于存放烧录到桌面机械臂控制板（例如 Waveshare ESP32-C3-Zero-M，MicroPython）的固件与标定后的舵机控制脚本（如 `arm_demo.py`）。
+本目录存放实际 Arduino Nano 固件、历史调试版本与 host mock 测试。当前使用 V3；旧 ESP32-C3 MicroPython 设计仅为历史参考，不是现用板卡。
+
+| 目录 | 用途 |
+| --- | --- |
+| nano_arm_control_v3/ | 当前 V3 协议、受限控制、host C++ 模拟及测试 |
+| nano_arm_hold/ | 历史保持姿态固件及测试 |
+| nano_arm_manual/ | 历史手动控制固件及测试 |
+| nano_grip_probe/、nano_grip_probe_v2/、nano_grip_probe_v3/、nano_grip_probe_v4/ | 分阶段夹爪调试、点动、轴自由测试与模拟；不作为日常自动运行入口 |
+| nano_serial_probe/ | 独立串口连接探针 |
+
+当前构建、安装、连接及安全约束见 [offline](../offline/README.md) 与 [V3 commissioning](../commissioning_v3/README.md)。不要将历史固件随意烧录到当前设备。
 
 ## 安全与标定约束
 

@@ -1,0 +1,26 @@
+# 命令行与实验脚本索引
+
+在仓库根目录使用已安装的虚拟环境运行。先用 --help 核对参数。所有运行输出写入独立 runs/ 子目录；历史冻结脚本不得改写或移动。
+
+| 工作流 | 脚本 |
+| --- | --- |
+| 基础环境/冻结校验 | check_env.py、verify_handoff.py |
+| 手机/摄像头采集 | capture_phone.py、import_photo_intake.py |
+| 标注、提议、QA | annotate_obb.py、propose_photo_obb.py、qa_annotations.py |
+| 数据集组装/审计 | build_project_dataset.py、audit_dataset.py、prepare_mvtec_screws.py |
+| 历史瓶盖实拍/合成 | generate_synthetic_caps.py、train_synthetic_caps.py、train_real_caps.py、predict_real_caps.py |
+| 当前边缘螺丝类开发 | fastener_dev_v1.py、check_fastener_dev_v1.py、fastener_real_v2.py、train_fastener_real_v2.py、check_fastener_real_v2.py |
+| 纯软件回放/粗姿态 | run_bearing_replay.py、run_coarse_pose.py |
+| Panda 固定资产 | prepare_panda_assets.py |
+| 螺丝 M0–M4 | generate_screw_orientation.py、train_screw_orientation.py、predict_screw_orientation.py、compare_screw_orientation.py、evaluate_screw_orientation.py、freeze_screw_closed_loop.py、run_screw_closed_loop.py |
+| L1 分度工位 | freeze_indexed_line.py、run_indexed_line.py |
+| H1 夹持检测 | generate_held_inspection.py、train_held_inspection.py、freeze_held_inspection.py、run_held_inspection.py |
+| H2 复检 | develop_held_recheck.py、freeze_held_recheck.py、run_held_recheck.py |
+| A1 轴承/齿轮 | generate_annular.py、train_annular.py、freeze_annular.py、run_annular.py |
+| A2 连续姿态 | generate_datum_pose.py、crop_datum_pose.py、train_datum_pose.py、validate_datum_pose.py、freeze_datum_pose.py、run_datum_pose.py |
+| A3 自动摆正 | generate_pose_cell.py、prepare_pose_cell_centers.py、train_pose_cell.py、validate_pose_cell.py、freeze_pose_cell.py、run_pose_cell.py |
+| A4 主动观察 | generate_active_pose.py、diagnose_active_pose.py、train_active_pose.py、validate_active_pose.py、freeze_active_pose.py、run_active_pose.py |
+| A5 键/销预插入 | reference_keyed_cell.py、freeze_keyed_cell.py、run_keyed_cell.py |
+| MAC-V1（待建） | run_multi_arm_cell.py（建议入口，尚不存在） |
+
+实体 Web/固件与 ARM64 部署入口位于 [desktop_arm/](../desktop_arm/README.md)，不在本目录。历史完整命令及参数见 [handoff](../docs/handoff/README.md)。冻结命令仅用于明确的新实验协议，不对既有协议重新冻结以掩盖修改。

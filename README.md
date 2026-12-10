@@ -1,209 +1,78 @@
 # Industrial-Part-Pose-Detection
 
-**FlexPose-YOLO — 面向柔性流水线的低成本工业零件正反面与姿态检测研究原型**
+**FlexPose-YOLO：低成本工业零件姿态检测与视觉引导机械臂研究 / 课程项目。**
 
-## 目录导航（课程项目与历史归档分层）
+项目使用 RGB 摄像头、YOLO 与传统计算机视觉识别工业零件，结合机器人运动学、姿态纠正、复检和装配验证。当前（2026-12-10）采用两条独立开发路线，实物硬件不限制虚拟流水线的开发进度。
 
-| 分层 | 包含位置 | 说明 |
+## 当前开发路线
+
+| 路线 | 当前能力 / 下一步 | 开发入口 |
 | --- | --- | --- |
-| **当前课程桌面机械臂活跃区** | [desktop_arm/](desktop_arm/README.md)、[bearing_replay/](src/yolo_conveyor/bearing_replay)、[run_bearing_replay.py](scripts/run_bearing_replay.py)、[桌面机械臂指南](docs/design-docs/printed_arm_demo_v1.md)、[轴承回放说明](docs/design-docs/bearing_replay.md)、[docs/deliverables/](docs/deliverables/) | 机械臂未就绪时用于纯软件闭环回放、未来真机适配器/固件开发与课程文档交付；实拍采集与标注入口为 `scripts/capture_phone.py`、`annotate_obb.py`、`qa_annotations.py`、`build_project_dataset.py` |
-| **历史只读冻结归档（请勿移动或改写）** | `src/yolo_conveyor/` 下的仿真子包（`simulation/`、`orientation/`、`line/`、`held/`、`held_recheck/`、`annular/`、`datum_pose/`、`pose_cell/`、`active_pose/`、`keyed_cell/`）、对应冻结 `scripts/*.py`、[docs/handoff/](docs/handoff/README.md)、[离线预览页](docs/previews/index.html)、`docs/data/*_protocol_v1.json` | 受 9 份冻结协议与 SHA256 清单约束，可通过 `py -3 scripts/verify_handoff.py` 校验完整性 |
+| 实体单机械臂 | Arduino Nano V3、受监督 Web 操作、离线闭环已实现；下一步实际标定、自动抓取、纠正、卸货 | [桌面机械臂](desktop_arm/README.md) · [实体指南](docs/handoff/robot-workcells/physical-single-arm.md) |
+| 虚拟三机械臂 MAC-V1 | **开发待开始**；R1 上料 → 固定相机识别 → R2 纠正 → 缓冲交接 → R3 对孔/套轴应用 | [三臂指南](docs/handoff/robot-workcells/virtual-three-arm.md) · [工位布局](docs/handoff/robot-workcells/workcell-layout.svg) |
+| 边缘视觉 | 泰山派 RK3566 摄像头/RKNN/Web 运行时、历史实拍螺丝类开发与冲突拒绝；当前真实零件分类和标定仍需验证 | [边缘视觉入口](docs/edge-runtime/README.md) |
+| 历史仿真研究 | M4/L1/H1/H2/A1–A5；最后 A5 代理键/销配合。保留完整冻结证据供复用 | [历史交付](docs/handoff/README.md) · [离线视频预览](docs/previews/index.html) |
 
-当前主线已推进到 **A5 视觉摆正与键／销实体配合仿真**。首次接手请从[成果总览与运行指南](docs/handoff/README.md)开始，查看每阶段完成内容、指标分母、环境、模型材料和下一位 Agent 的阅读顺序。
+两个机器人路线独立维护入口、配置、依赖、测试和结果；没有自动故障切换，也不强制统一后端。虚拟三臂不是现有实体小臂的数字孪生。实际硬件、现场标定和正式真实数据门禁仍为 **CLOSED**。
 
-**克隆后即可预览。** 仓库附带[九段演示目录](docs/previews/README.md)、可离线打开的[预览页](docs/previews/index.html)及[原始评价汇总](docs/handoff/evidence/)。在根目录运行 `py -3 scripts/verify_handoff.py` 可校验公开材料和冻结源码。完整视觉重放所需的权重与实验归档见接手指南。
+## 目录索引
 
-**A5 实体键／销配合已完成（2026-11-03）。** 齿轮键槽配带键轴，轴承外缺口配定位销，连接视觉摆正、分段预插入、腕部力／力矩反馈停止与带件退回。冻结后 66 次新抓取中，正常工况 **34/36 完整成功**（齿轮 18/18、轴承 16/18），故意错位工装 **12/12 实际接触停止并退回**，意外有效进入 0/12。两个正常留件均为轴承几何无解，成功插入深度的上沿仍接近 4.2 mm 限值。A5 复用已有视觉权重，能力范围为有间隙、保持夹持的代理仿真。真实门禁 CLOSED。完整分母、置信区间与物理证据见 [A5 记录](docs/exec-plans/active/keyed_cell_a5.md)。
+| 路径 | 职责 |
+| --- | --- |
+| [desktop_arm/](desktop_arm/README.md) | 实体机械臂工作区：Arduino 固件、历史调试控制台、当前离线/受监督 Web 工位、部署与标定 |
+| [src/yolo_conveyor/](src/yolo_conveyor/README.md) | Python 实现：视觉、数据工具、实体控制、边缘运行时、独立历史仿真模块 |
+| [scripts/](scripts/README.md) | CLI 入口：采集、标注、训练、验证、仿真运行与冻结校验 |
+| [tests/](tests/README.md) | 自动化测试：基础视觉、数据、机械臂、边缘 Web、粗姿态 |
+| [docs/](docs/README.md) | 项目方案、架构决策、开发指南、研究证据、课程交付与预览 |
+| [docs/handoff/robot-workcells/](docs/handoff/robot-workcells/README.md) | 当前实体/虚拟路线权威交接、SVG 图示和验收要求 |
+| [docs/handoff/](docs/handoff/README.md) | 历史冻结仿真成果与哈希清单；保留原路径 |
+| [docs/history/](docs/history/README.md) | 整理前 README、Agent 历史阶段上下文 |
+| `data/` | 本机数据、原始视频拆帧、训练集、机器人资产和依赖；不进入 Git |
+| `weights/`、根目录 `*.pt` | 本机模型权重；不进入 Git |
+| `runs/` | 本地运行日志、训练结果、录像、测试产物；不进入 Git |
+| `.venv/` | Python 本地虚拟环境，不进入 Git |
 
-A5 本地成果包含 [30 s 原始运行剪辑](runs/keyed-cell/20261101-demo-v1/a5-keyed-mating.mp4)与[腕部反馈对照图](runs/keyed-cell/20261101-force-plot-v1/wrist-contact-comparison.png)。四段依次展示轴承正确／工装错位、齿轮正确／工装错位，片尾结果卡和右上物理俯视示意已标注用途。
+### 源码模块快速定位
 
-**阶段收尾（2026-10-31）：**螺丝阶段已按用户要求收尾，H1 简单流程作为主展示，H2 作为扩展保留；后续转向可判正反的非对称轴承和锥形齿轮。见[阶段交付清单](docs/exec-plans/completed/screw_stage_completion_20261031.md)。
+| 模块（位于 `src/yolo_conveyor/`） | 用途 |
+| --- | --- |
+| `arm_station/` | V3 串口 SDK、动作互斥、FK/IK、视觉闭环、Web 控制 |
+| `edge_runtime/` | 摄像头、推理、检测状态、设备指标与监控 Web |
+| `bearing_replay/` | 纯软件轴承视频回放工位 |
+| `coarse_pose/` | 单夹具平面姿态纠正 MVP，不是三臂系统 |
+| `capture/`、`annotation/`、`datasets/` | 图像采集、OBB 标注/QA、数据集划分与审计 |
+| `synthetic/`、根模块 | 合成数据、单帧 OBB、标签、几何与决策基础 |
+| `simulation/`、`orientation/`、`line/`、`held/`、`held_recheck/` | 历史螺丝视觉与仿真闭环（冻结） |
+| `annular/`、`datum_pose/`、`pose_cell/`、`active_pose/`、`keyed_cell/` | 历史轴承/齿轮 A1–A5（冻结） |
+| `multi_arm_cell/` | **规划目录，尚不存在**；同伴新开发 MAC-V1 |
 
-**轴承/齿轮 A1 已完成首轮仿真开发：**以 F608ZZ 单侧法兰与 SB1-2040 锥齿面/轮毂为方向特征，训练单相机六类 YOLO 模型，连接夹取、判定和有间隙套轴预定位。冻结后两对象各 20 次新抓取，共 8 次放行预定位全部成功，16 次反向/倾斜拒绝，16 次空抓/黑屏留件；真实门禁仍 CLOSED。见 [A1 记录](docs/exec-plans/active/bearing_bevel_a1.md)。41.83 s 视频位于 `runs/annular/20261031-demo-v1/bearing-bevel-inspection.mp4`。
+完整逐目录、逐模块定位及运行入口见各级索引。任何新源码目录应同步更新本页和 [AGENTS.md](AGENTS.md)。
 
-**A2 连续角度初版（2026-11-01）：**用户要求指定空间方向及绕轴角后，新增定制外圈缺口/齿轮键槽代理、三 RGB 视角、关键点与孔口几何融合，可输出旋转与目标误差。冻结后 48 次评价中，有定位结构的 40 次里 22 次可测（55%）；可测样本平均轴向/绕轴误差约 1.80°/1.19°，但尚未达到稳定全覆盖，也未连接自动摆正。见 [A2 记录](docs/exec-plans/active/datum_pose_a2.md)及[目标配置](docs/data/datum_pose_targets_v1.json)。
+## 快速开始
 
-**A3 大倾角/翻转自动摆正（2026-11-01）：**已实现侧夹、六 RGB、中心关键点训练、双端面几何与外形校核，连接“预测摆正 → 复拍 → 原竖轴预定位”。[冻结协议](docs/data/pose_cell_a3_protocol_v1.json)后 48 次新抓取为 **25 完整成功 / 20 留件 / 3 齿轮深度超限**；正常图像、有定位结构的总体成功为 **25/36（69.4%）**，实际预定位为 25/28。180° 翻转和反向上料各 6/6 完整成功，90°/120° 各 2/6，不能称任意姿态稳定覆盖。数据、模型、分母、置信区间和限制见 [A3 记录](docs/exec-plans/active/pose_cell_a3.md)。仍是定制代理、有间隙预定位，真实门禁 CLOSED。
-
-A3 本地演示：`runs/pose-cell/20261101-demo-export-v1/a3-auto-orientation.mp4`（30.46 s；两段通过检测 RGB/物理终态一致性校验的 3 倍速动作回放，另含原始留件图像证据）。
-
-**A4 有限主动观察（2026-11-01）：**已完成困难姿态诊断、2,328/780 图的分组数据与 10 轮补训，增加最多两个观察姿态和持件一致性检查。[A4 冻结协议](docs/data/active_pose_a4_protocol_v1.json)后 54 次新抓取中，正常工况 **35/36 完整成功**；初检无解的 **4/5** 通过观察恢复并完成预定位，90° 为 5/6、120° 为 6/6。黑屏/空抓未观察转腕，无定位结构观察至上限后均留件。补训初检覆盖收益在不同批次不稳定，不能把本轮成绩全部归功于新模型，详见 [A4 记录](docs/exec-plans/active/active_pose_a4.md)。29.46 s 原始运行视频：`runs/active-pose/20261101-demo-v1/a4-active-inspection.mp4`。仍为代理仿真，真实门禁 CLOSED。
-
-本项目研究如何使用普通 RGB 相机、消费级 GPU、Traditional CV 与轻量 YOLO OBB，在低成本条件下完成工业零件的检测、正反面判定、可适用的二维朝向判断，以及跨零件换型验证。
-
-后续研究方向已更新为**轴承、锥形齿轮或螺丝的朝向检测，以及条件具备时的 3D/6D 姿态与虚拟机械臂验证**，见 [ADR-0002](docs/decisions/adr-0002-industrial-orientation-3d-simulation.md)。先明确可观察方向，再生成带真值的仿真数据并验证视觉引导动作；历史原型不代表这些工业件的已验证能力。
-
-**H1 历史阶段为夹持后检测与螺丝对孔预插入。** 已按用户选择实现 [H1](docs/exec-plans/active/held_inspection_h1.md)：物理夹起 → 固定检测位双 RGB 复核 → 单次许可与预测补偿 → 对孔预插入并保持夹持。独立夹持模型已完成开发微调；数据、训练、冻结协议及评价证据见 H1 记录。它不等于真实锁付或投产验收，现有来料分拣成绩也不计入 H1。工业依据见[工艺调研](docs/design-docs/held_part_inspection_assembly_research_20261031.md)与 [ADR-0003](docs/decisions/adr-0003-held-part-inspection-before-assembly.md)。
-
-H1 冻结后 24 次新抓取：11 视觉 PASS / 6 REJECT / 7 UNCERTAIN；3 次 PASS 因许可过期留件，实际预插入 **8/8 成功**，非合规件误放行 **0/9**，另有 1 次普通正常件被保守拒绝。样本小且故障比例人为加重，不表示生产可靠性。51.67 s 三分支演示位于 `runs/screw-orientation/20261031-h1-demo-v1/h1-held-inspection-preinsert.mp4`；原始数据和视频为本地产物，未提交到 Git。
-
-**H2 历史阶段为[插入前滑移复检](docs/exec-plans/active/held_recheck_h2.md)**：在孔上方增加独立 RGB 复检及短时插入许可，使用 Train 拟合的有界端点补偿。冻结后 36 次新抓取中，正常流程预插入 **9/9**；6 次仍夹持但实际位姿已变的场景全部在插入前留件。新批同图初检对照 H1/H2 均为 24/24，尚不能宣称独立评价证明拒绝率降低。62.42 s 演示：`runs/screw-orientation/20261031-h2-demo-v1/h2-recheck-preinsert.mp4`。四路固定相机与宽松代理孔仍是仿真条件。
-
-> 既有 **V4.1a / Phase 1** 的正式协议与数据门禁尚未通过；**螺丝代理视觉训练与 Panda 2.5D 抓取仿真闭环已完成**，真实型号/CAD 和工况仍待 S0 定义。
-
-已新增 [L1 分度式单工位用途验证](docs/exec-plans/active/screw_line_simulation_v1.md)：物理托盘到位、多帧检测、合格放行、方向不合格分拣和无法判断时停机留件。24 个新事件产生 8 PASS / 8 FAIL_ORIENTATION / 8 UNCERTAIN，含可播放 3D 演示；目前是独立单件工位，不是无间断整线。
-> 这是研究与课程原型，不是生产安全联锁或实体设备控制系统。任何精度、延迟和吞吐结论都必须来自冻结协议下的正式实验，不能用预训练模型输出或软件烟测代替。
-
-## 当前状态
-
-项目权威文档：
-
-- [V4.1 项目方案](docs/new-plans/面向柔性流水线的低成本工业零件姿态检测系统_项目方案_V4.1_优化版.md)
-- [EXPERIMENT_PROTOCOL_V1](docs/new-plans/EXPERIMENT_PROTOCOL_V1.md)
-- [项目范围与验收](docs/product-specs/project_scope.md)
-- [Phase 1 执行计划](docs/exec-plans/active/phase1_execution_plan.md)
-- [工业件朝向与 3D 研究执行计划](docs/exec-plans/active/industrial_orientation_3d_execution_plan.md)：首轮螺丝代理仿真开发已完成，真实对象和正式数据/验收协议仍待定义。
-- [螺丝朝向 V1 开发记录](docs/exec-plans/active/screw_orientation_v1_development.md)：MuJoCo 数据生成、Traditional CV / YOLO Pose、有向轴评价与开发训练的实际状态；使用见[数据契约](docs/data/screw_orientation_v1.md)。
-- [M4 Panda 仿真闭环](docs/exec-plans/active/screw_m4_closed_loop.md)：冻结后 24 个配对场景、48 次物理执行，GT/视觉各 24/24 成功，含物理结果与视频；不代表真实机械臂验收或完整 6D。
-
-当前已完成的软件基础：
-
-- part-aware 手机 / iVCam 原始图像采集；
-- Front / Back 标签契约；
-- OBB sidecar 标注工作流；
-- OpenCV 四点击标注工具；
-- 标注 QA 与来源完整性检查；
-- 按完整 Session 的四路 Dataset V1 组装：
-  - Train
-  - Val / Calibration
-  - Test
-  - Final Holdout
-- 圆形 / 近圆形零件的 V4.1a 姿态语义协议；
-- 手工采集时明确显示 `SAVED` / `REJECTED`，避免重复过滤看起来像按键失效。
-
-历史二维开发对象为 `cap_a`（黄色圆形瓶盖），仅保留为原型证据：
-
-- Front：黄色外表面、红色文字 / 图案；
-- Back：内凹结构面、内部环形结构 / 二维码；
-- `orientation_semantics = NOT_APPLICABLE`，因为该零件外轮廓近圆且没有稳定的工业方向特征；
-- 已使用手机 + iVCam 做真实采集验证；
-- 历史采集验证使用 iVCam `source=1`、DirectShow、640×480、请求 30 FPS；
-- 本批实拍 8 张（Front 4 / Back 4）已完成人工 GUI 接受与标注 QA：8 接受、0 排除、0 缺失、0 错误；Part B 6 张仍为候选参考，完整 Dataset Audit 尚未完成；
-- 2026-10-06 新增黄色瓶盖实拍 80 张（Front 40 / Back 40），已保真归档并完成助手逐图可视复核；这批作为 Train，原人工接受的 8 张作为开发 Val，已完成真实照片开发微调：13 epochs，AP 最佳 best 权重的开发 Val mAP50–95 为 0.87025，见[80 张真实照片开发微调](docs/exec-plans/active/real_cap_80_development.md)；
-- 开发推理组合使用 last 权重与显式黄色像素过滤；其固定阈值回放为已见 Train 80 / 80、开发 Val 8 / 8 单个正确框、0 额外框，是组合感知的开发观察，不是纯 YOLO AP、风险拒绝或无偏测试结果；
-- 正式四路 Session 尚未建立，因此 **Training Gate 仍为 CLOSED**。
-
-后续正式对象/型号与完整 Operating Envelope 仍需冻结；不再把灰白瓶盖候选作为下一次换型对象。历史开发微调已完成，正式训练和 Phase 2 公平性能对比尚未开始。80 张是该轮实拍预算，先前 200 张建议不作为门槛；数据增强仅作用于 Train，不增加独立真实批次。
-
-## 研究问题
-
-1. **Traditional CV vs YOLO26n-OBB / YOLO26s-OBB**
-   AI 是否真的比传统视觉更适合当前工业姿态任务？
-
-2. **Single Frame vs Event Decision**
-   Tracking + 多帧 + Decision Zone 是否能降低单帧抖动和错误决策？
-
-3. **Risk-Coverage-Latency-Throughput**
-   `UNCERTAIN` 能降低多少 Wrong Accept？代价是多少 Coverage、延迟和有效吞吐？
-
-4. **Part A → Part B 柔性换型**
-   换一个零件究竟需要多少新图像、标注、训练时间、Recipe 改动和代码改动？
-
-## V4.1a 姿态语义
-
-不同工业零件不能强制使用同一种角度定义。当前协议支持：
-
-| 语义 | 适用对象 | 角度来源 |
-| --- | --- | --- |
-| `AXIAL_OBB` | 长条、矩形等具有稳定长轴的零件 | OBB 长轴 |
-| `FEATURE_ANGLE` | 圆形但具有 Logo、缺口、定位特征的零件 | 中心 → 冻结特征 |
-| `SYMMETRY_AWARE` | 法兰、齿轮等周期对称零件 | 按声明的物理对称周期评价 |
-| `NOT_APPLICABLE` | 工艺未要求方向的具体圆形件，不按“轴承”等类别一概指定 | N/A |
-
-`NOT_APPLICABLE` 不等于 `UNCERTAIN`。如果一个零件本来就不要求旋转方向，缺少 Angle 不得单独触发 `FAIL_ORIENTATION` 或 `UNCERTAIN`。
-
-以上是既有二维语义。3D 平移、旋转、坐标系和对称性感知评价需另行定义，不能由 OBB 图像角直接推导；虚拟机械臂数据生成、规划验证和动作策略学习也须分别记录，详见 ADR-0002。
-
-## Dataset V1 原则
-
-正式数据按**完整独立 Session**划分：
-
-```text
-Train Session(s)
-Val / Calibration Session(s)
-Test Session(s)
-Final Holdout Session(s)
-```
-
-禁止把一段连续录像随机逐帧拆到多个 split 中。
-
-- Train：训练 YOLO 或拟合 Traditional CV 参数；
-- Val / Calibration：模型、阈值、Risk Gate 工作点选择；
-- Test：冻结后的正式评估，不调参；
-- Final Holdout：Hard Sample 回流或二次训练后的最终未见数据验证，不调参。
-
-`UNCERTAIN` 是运行时决策，不是训练类别，也不是 Ground Truth 类别。
-
-## 本地开发
-
-要求 Python >= 3.10。
+Windows，建议 Python 3.11。已存在且可用的虚拟环境无需重复安装。
 
 ```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[test,inference]"
-python -m pytest -q
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[test,inference,simulation,edge-web]"
+.\.venv\Scripts\python.exe scripts/verify_handoff.py
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-采集：
+- 实体控制台：双击 [desktop_arm/start_console.cmd](desktop_arm/start_console.cmd)，只在现场受监督条件下操作；先读 [安全与连接](desktop_arm/offline/supervised-web.md)。
+- 离线控制台：双击 [desktop_arm/start_offline.cmd](desktop_arm/start_offline.cmd)。不需要实体串口；具体权重和环境见 [离线运行](desktop_arm/offline/README.md)。
+- 虚拟历史成果：打开 [docs/previews/index.html](docs/previews/index.html)；重跑仿真前按 [历史交付](docs/handoff/README.md) 准备 Panda 资产与模型。MAC-V1 尚无启动命令可用。
+- 泰山派：按 [边缘运行文档](docs/edge-runtime/README.md) 核对板端环境、模型及摄像头；不能假设旧地址或旧 profile 仍有效。
+- 采集/标注：先运行 `python scripts/capture_phone.py --help`、`python scripts/annotate_obb.py --help`，按 [数据契约](docs/data/project_dataset_v1.md) 执行。
 
-```powershell
-python scripts/capture_phone.py --part-id cap_a --source 1 --backend dshow --width 640 --height 480 --fps 30
-```
+## 历史证据和研究边界
 
-标注与 QA：
+历史 A5 在代理仿真正常工况 34/36 完整成功，故意错位 12/12 停止并退回；不代表实体设备可靠性。项目完整阶段结果、分母、适用条件和材料见 [历史交付](docs/handoff/README.md) 与 [整理前研究总览](docs/history/research-overview-20261210.md)。粗姿态 MVP 独立于该冻结批次，见 [粗姿态交付](docs/handoff/coarse-pose-mvp/README.md)。
 
-```powershell
-python scripts/annotate_obb.py data/captures/<capture-session-id>
-python scripts/qa_annotations.py data/annotations/<capture-session-id>
-```
+旧 V4.1 研究方案、正式真实数据协议、GT 与评价原则继续有效，详见 [项目文档索引](docs/README.md)。严禁把仿真真值、软件烟测或硬件指令 ACK 当作真实视觉/物理成功。正式真实数据、生产级精度、吞吐和安全性仍未验收。
 
-Dataset V1：
+## 协作与版本控制
 
-```powershell
-python scripts/build_project_dataset.py --help
-python scripts/audit_dataset.py --help
-```
+先读 [AGENTS.md](AGENTS.md)、[CONTRIBUTING.md](CONTRIBUTING.md) 和相应路线指南。从核实过的提交基线使用独立分支/工作树，避免同时编辑其他负责人的模块。受九份冻结协议约束的 160 个历史源码及 41 个公开产物不得随意移动或改写。每次提交前检查 diff、测试、`python scripts/verify_handoff.py`。
 
-更多说明：
-
-- [Part A / B 实拍预冻结草案](docs/data/part_ab_photo_prefreeze_v1.md)：保留原 14 张素材及 Part A 8 张人工接受记录，并记录新 80 张开发来源；正式门禁还缺独立真实四路数据及 Operating Envelope、GT 与合格规则的冻结。
-- [80 张真实照片开发微调](docs/exec-plans/active/real_cap_80_development.md)：新增 80 张 Part A 实拍作为 Train，旧 8 张作为开发 Val，按完整批次隔离；记录助手标注来源、数据增强与已完成的开发微调结果，正式门禁保持 CLOSED。
-- [独立合成瓶盖训练演示](docs/exec-plans/active/synthetic_cap_training_demo.md)：已完成 1,440 张合成图像、12 段视频、双 OBB 模型训练与预测演示；结果限定为 `synthetic_only`，不改变正式 Training Gate。
-- [PHONE_CAPTURE_V1](docs/data/PHONE_CAPTURE_V1.md)
-- [OBB Annotation Sidecar V1](docs/data/obb_annotation_v1.md)
-- [Project Dataset V1](docs/data/project_dataset_v1.md)
-- [Architecture](ARCHITECTURE.md)
-
-## 想一起做这个项目？
-
-欢迎参与。当前特别需要帮助的方向包括：
-
-- 工业零件数据采集与可复现实验设计；
-- OBB / 圆形件 / 对称零件姿态语义；
-- Traditional CV baseline；
-- YOLO OBB 训练与公平对比；
-- Event Decision、Tracking、多帧稳定性；
-- Dataset / QA / 数据泄漏检查；
-- GUI / Recipe Wizard / 新零件引导注册；
-- 测试、文档和可复现性改进。
-
-开始之前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，优先通过 Issue 讨论较大的设计变更。欢迎提交 Issue 和 Pull Request。
-
-## 数据与隐私
-
-仓库默认**不提交**：
-
-- `data/` 原始采集数据；
-- `runs/` 实验输出；
-- `*.pt` 模型权重；
-- `.venv/`；
-- 压缩数据集；
-- 本地密钥 / `.env` 文件。
-
-需要共享实验数据时，请只提交明确获准公开、已经审查来源和隐私的材料。
-
-## 重要声明
-
-当前项目没有已验证的生产级精度、FPS、吞吐或安全结论。
-95% 面准确率、90% mAP50、30/60 FPS 等数字如果出现在设计文档中，只能视为未来目标或实验门槛，不能作为已取得成果。
+原始数据、模型、日志、密钥、环境和压缩包留本机。公开材料只提交经审查的轻量证据；本地未跟踪数据不要为了目录整洁删除。禁止未授权的实体自动运动及正式门禁放行。
