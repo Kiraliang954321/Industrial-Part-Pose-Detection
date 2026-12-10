@@ -1,0 +1,80 @@
+{
+  "evidence": "deterministic development examples; not a held-out or physical evaluation",
+  "settings": {
+    "target_deg": 0.0,
+    "tolerance_deg": 15.0,
+    "max_step_deg": 45.0,
+    "max_steps": 4
+  },
+  "versions": {
+    "mujoco": "3.17.0",
+    "opencv": "4.11.0",
+    "numpy": "2.2.6"
+  },
+  "cases": 17,
+  "screw_cases": 15,
+  "unoccluded_screw_cases": 13,
+  "status_counts": {
+    "PASS": 12,
+    "REJECT": 2,
+    "UNCERTAIN": 2,
+    "LIMIT": 1
+  },
+  "non_pass_reasons": {
+    "wrong_part": 1,
+    "empty": 1,
+    "shape_outside_screw_envelope": 1,
+    "ambiguous_end_widths": 1,
+    "adjustment_budget_exhausted": 1
+  },
+  "initial_correct_label_all": [
+    16,
+    17
+  ],
+  "initial_correct_label_screws": [
+    14,
+    15
+  ],
+  "initial_directed_angle_screws": [
+    13,
+    15
+  ],
+  "initial_directed_angle_unoccluded_screws": [
+    13,
+    13
+  ],
+  "visual_pass_all": [
+    12,
+    17
+  ],
+  "final_gt_within_tolerance_all_screws": [
+    13,
+    15
+  ],
+  "visual_pass_and_gt_within_tolerance_all_screws": [
+    12,
+    15
+  ],
+  "gt_within_tolerance_among_visual_passes": [
+    12,
+    12
+  ],
+  "zero_adjustment_visual_pass_all": [
+    5,
+    17
+  ],
+  "adjusted_visual_pass_screws": [
+    7,
+    8
+  ],
+  "visual_pass_gt_error_min_max_deg": [
+    0.0,
+    15.0
+  ],
+  "virtual_adjustments": 14,
+  "mujoco_steps": 4200,
+  "rgb_case_frames": 31,
+  "rgb_empty_reference_frames": 1,
+  "gt_replay_adjustments": 0,
+  "real_motion_gate": "CLOSED"
+}
