@@ -1,0 +1,10 @@
+# Use the existing project venv, or provision a CPython 3.11 wheelhouse.
+numpy==1.26.4
+opencv-python==4.11.0.86
+Pillow>=9.5,<13
+torch==2.11.0
+torchvision==0.26.0
+ultralytics==8.4.171
+# Test / supervised serial adapter. Neither opens a device on installation.
+pytest>=7
+pyserial==3.5

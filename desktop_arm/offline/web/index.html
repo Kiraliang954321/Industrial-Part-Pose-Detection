@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172626" />
+    <title>轴序 · V3 机械臂工位</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <aside>
+      <header class="brand">
+        <span class="mark" aria-hidden="true">∿</span>
+        <div><strong>轴序</strong><small>POSE STATION</small></div>
+      </header>
+      <nav aria-label="工位页面"></nav>
+      <div class="rail-foot">
+        <i></i> V3 同源模拟器<br /><small>实体自动运动 · CLOSED</small>
+      </div>
+    </aside>
+    <div class="shell">
+      <header class="top">
+        <span>工业零件姿态检测 <b>/</b> 桌面机械臂</span>
+        <div>
+          <span class="mode">● 模拟模式</span
+          ><button data-op="nav" data-key="devices">设备连接</button
+          ><button id="hold">HALT 保持</button
+          ><button id="stop" class="stop">■ 全部停止</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"><h1>正在读取工位</h1></main>
+    </div>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
