@@ -1,4 +1,12 @@
-# 架构：V4.1 低成本工业零件视觉验证原型
+# 项目架构与历史研究基线
+
+## 当前工程路线（2026-12-10）
+
+实体单臂与虚拟三臂独立：实体 `desktop_arm/` + `arm_station/` 使用 V3 串口、受监督 Web、离线模拟和实际视觉，真实自动运动门禁 CLOSED；虚拟 MAC-V1 将在新 `multi_arm_cell/` 内构建三 Panda 同世界 MuJoCo 流水线，尚未实现。边缘 `edge_runtime/` 负责相机、RKNN 视觉和 Web，不发放运动许可。旧 `bearing_replay/`、`coarse_pose/` 是独立参考。详见 [双路线交接](docs/handoff/robot-workcells/README.md) 与 [源码索引](src/yolo_conveyor/README.md)。
+
+以下保留 V4.1 与 M4–A5 的历史研究架构和冻结证据边界。历史“实体控制在范围外”等表述只描述当时研究范围，不否定现在独立实体工程路线；正式真实实验门禁仍未开放。
+
+## 历史 V4.1 低成本工业零件视觉验证原型
 
 既有二维基线权威是 [V4.1 项目方案](docs/new-plans/面向柔性流水线的低成本工业零件姿态检测系统_项目方案_V4.1_优化版.md)及其正式修正 [EXPERIMENT_PROTOCOL_V1](docs/new-plans/EXPERIMENT_PROTOCOL_V1.md)；旧 V2 名称只用于现存采集/标注软件契约，不是当前项目计划。范围见 [项目范围](docs/product-specs/project_scope.md)。本项目以普通 RGB 相机、消费级 GPU 与轻量 OBB 探索有边界的生产检测能力；不是安全联锁、实体 PLC/机器人控制或 24/7 生产系统。任何性能结论只能限定在已冻结的 Operating Envelope（相机/ROI、目标尺寸、运动/间距、照明/背景、模糊/遮挡等工况）内，不得外推为通用工业可靠性。Part A/B 实物及 Operating Envelope 具体值仍 TBD，不能预填性能。
 

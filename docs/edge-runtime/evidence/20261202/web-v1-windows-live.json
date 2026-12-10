@@ -1,0 +1,194 @@
+{
+  "windows": [
+    {
+      "stream_clients": 0,
+      "elapsed_s": 20.0374,
+      "processed_frames": 82,
+      "camera_frames": 295,
+      "encoded_frames": 0,
+      "detection_fps": 4.092,
+      "camera_fps": 14.722,
+      "preview_fps": 0.0,
+      "samples_with_candidates": 0,
+      "poll_samples": 21,
+      "first_frame": 41,
+      "last_frame": 336,
+      "sample_medians_ms": {
+        "preprocess_ms": 13.696,
+        "inference_ms": 227.501,
+        "postprocess_ms": 2.511
+      },
+      "device_range": {
+        "cpu_percent": [
+          30.5,
+          33.3
+        ],
+        "memory_used_mib": [
+          1086.7,
+          1119.3
+        ],
+        "temperature_c": [
+          45.0,
+          47.2
+        ]
+      }
+    },
+    {
+      "stream_clients": 1,
+      "elapsed_s": 19.9126,
+      "processed_frames": 77,
+      "camera_frames": 288,
+      "encoded_frames": 39,
+      "detection_fps": 3.867,
+      "camera_fps": 14.463,
+      "preview_fps": 1.959,
+      "samples_with_candidates": 0,
+      "poll_samples": 21,
+      "first_frame": 350,
+      "last_frame": 638,
+      "sample_medians_ms": {
+        "preprocess_ms": 13.396,
+        "inference_ms": 231.566,
+        "postprocess_ms": 2.456
+      },
+      "device_range": {
+        "cpu_percent": [
+          30.5,
+          33.9
+        ],
+        "memory_used_mib": [
+          1119.3,
+          1120.2
+        ],
+        "temperature_c": [
+          46.7,
+          48.9
+        ]
+      }
+    },
+    {
+      "stream_clients": 2,
+      "elapsed_s": 20.1893,
+      "processed_frames": 78,
+      "camera_frames": 294,
+      "encoded_frames": 38,
+      "detection_fps": 3.863,
+      "camera_fps": 14.562,
+      "preview_fps": 1.882,
+      "samples_with_candidates": 0,
+      "poll_samples": 21,
+      "first_frame": 661,
+      "last_frame": 954,
+      "sample_medians_ms": {
+        "preprocess_ms": 13.635,
+        "inference_ms": 231.105,
+        "postprocess_ms": 2.417
+      },
+      "device_range": {
+        "cpu_percent": [
+          32.2,
+          35.2
+        ],
+        "memory_used_mib": [
+          1088.6,
+          1120.7
+        ],
+        "temperature_c": [
+          47.8,
+          48.9
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "initial",
+      "state": "idle",
+      "session": 0,
+      "fds": [],
+      "browser": "158.0.4370.45"
+    },
+    {
+      "name": "live_decode",
+      "first": {
+        "width": 800,
+        "height": 450,
+        "low": 0,
+        "high": 202,
+        "digest": "599f95e615b76132c7773e3a8e1a35edb835cba0a0f7bdd27aeaa5cb0b92a64f"
+      },
+      "second": {
+        "width": 800,
+        "height": 450,
+        "low": 0,
+        "high": 196,
+        "digest": "bc3cad93685830f1fef6e6e6381970c73da6ffab034e5bb9bc4c3257a48a5a62"
+      }
+    },
+    {
+      "name": "two_windows",
+      "session": 1,
+      "fds": [
+        "/dev/video10",
+        "/dev/dri/card1"
+      ],
+      "model_verified": true,
+      "negotiated": {
+        "fourcc": "MJPG",
+        "width": 1920,
+        "height": 1080,
+        "reported_fps": 30.0
+      },
+      "browser2_pixels": {
+        "width": 800,
+        "height": 450,
+        "low": 0,
+        "high": 203,
+        "digest": "0da0acc546c1d92eadb9bf1a50086554ac4a25c9fb6bb65c4e9be124efb11426"
+      },
+      "sample_device": {
+        "cpu_percent": 34.6,
+        "memory_used_mib": 1088.6,
+        "memory_total_mib": 1957.2,
+        "temperature_c": 47.8
+      }
+    },
+    {
+      "name": "join_leave",
+      "cycles": 2,
+      "session": 1
+    },
+    {
+      "name": "one_stream_cut_recovered",
+      "session": 1
+    },
+    {
+      "name": "stop",
+      "session": 1,
+      "clients": 0,
+      "fds": [
+        "/dev/dri/card1"
+      ],
+      "camera": "closed",
+      "candidates": []
+    },
+    {
+      "name": "restart",
+      "session": 2,
+      "fds": [
+        "/dev/video10",
+        "/dev/dri/card1"
+      ],
+      "model_verified": true
+    },
+    {
+      "name": "final_stop",
+      "session": 2,
+      "fds": [
+        "/dev/dri/card1"
+      ],
+      "clients": 0,
+      "errors": []
+    }
+  ]
+}

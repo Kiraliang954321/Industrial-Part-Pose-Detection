@@ -1,0 +1,128 @@
+{
+  "processed_frames": 3,
+  "elapsed_s": 0.764,
+  "processing_fps": 3.929,
+  "timings": {
+    "wait_ms": {
+      "median": 0.0,
+      "p95": 0.0,
+      "mean": 0.0
+    },
+    "preprocess_ms": {
+      "median": 2.266,
+      "p95": 2.294,
+      "mean": 2.228
+    },
+    "inference_ms": {
+      "median": 248.432,
+      "p95": 250.304,
+      "mean": 248.406
+    },
+    "postprocess_ms": {
+      "median": 3.594,
+      "p95": 4.301,
+      "mean": 3.803
+    },
+    "processing_ms": {
+      "median": 254.322,
+      "p95": 256.745,
+      "mean": 254.437
+    },
+    "software_frame_age_ms": {
+      "median": 254.378,
+      "p95": 256.806,
+      "mean": 254.495
+    }
+  },
+  "frames_with_candidates": 3,
+  "candidate_counts": {
+    "gear_front": 3
+  },
+  "mode": "image",
+  "image": "models/a1-edge-20261202/gear_val_112000_v0.png",
+  "model_sha256": "4b85a432b0c347d53cd084096876f4ede8d65c863c4adc16ef07ac3b8216e1c3",
+  "labels": [
+    "bearing_front",
+    "bearing_back",
+    "bearing_tilted",
+    "gear_front",
+    "gear_back",
+    "gear_tilted"
+  ],
+  "confidence_threshold": 0.2,
+  "nms_iou_threshold": 0.7,
+  "warmup": 2,
+  "scope": "development smoke test only",
+  "physical_gate": "CLOSED",
+  "actuator_commands": 0,
+  "frame_age_scope": "software read-return to result; not sensor exposure-to-result",
+  "image_retained": false,
+  "frames": [
+    {
+      "frame_seq": 1,
+      "wait_ms": 0,
+      "preprocess_ms": 2.1230599995760713,
+      "inference_ms": 250.5114979994687,
+      "postprocess_ms": 4.379705000246759,
+      "processing_ms": 257.01426299929153,
+      "software_frame_age_ms": 257.0760969992989,
+      "detections": [
+        {
+          "class_id": 3,
+          "label": "gear_front",
+          "confidence": 0.994140625,
+          "xyxy": [
+            237.875,
+            248.125,
+            408.125,
+            387.875
+          ]
+        }
+      ]
+    },
+    {
+      "frame_seq": 2,
+      "wait_ms": 0,
+      "preprocess_ms": 2.2656869987258688,
+      "inference_ms": 246.27383500046562,
+      "postprocess_ms": 3.4349880006629974,
+      "processing_ms": 251.9745099998545,
+      "software_frame_age_ms": 252.03051100106677,
+      "detections": [
+        {
+          "class_id": 3,
+          "label": "gear_front",
+          "confidence": 0.994140625,
+          "xyxy": [
+            237.875,
+            248.125,
+            408.125,
+            387.875
+          ]
+        }
+      ]
+    },
+    {
+      "frame_seq": 3,
+      "wait_ms": 0,
+      "preprocess_ms": 2.296603001013864,
+      "inference_ms": 248.43160399905173,
+      "postprocess_ms": 3.5936570002377266,
+      "processing_ms": 254.32186400030332,
+      "software_frame_age_ms": 254.37844800035236,
+      "detections": [
+        {
+          "class_id": 3,
+          "label": "gear_front",
+          "confidence": 0.994140625,
+          "xyxy": [
+            237.875,
+            248.125,
+            408.125,
+            387.875
+          ]
+        }
+      ]
+    }
+  ]
+}

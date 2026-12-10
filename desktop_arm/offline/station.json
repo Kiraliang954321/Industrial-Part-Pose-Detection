@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "domain": "SIMULATION_ONLY",
+  "axis_names": ["转台", "肩关节", "肘关节", "腕俯仰", "腕滚转", "夹爪"],
+  "low_us": [550, 1066, 858, 1004, 922, 749],
+  "high_us": [740, 1316, 1108, 1254, 1167, 1044],
+  "ref_us": [625, 1191, 983, 1129, 1045, 896],
+  "ref_deg": [0, 35, -70, 35, 0],
+  "deg_per_us": [0.30, 0.26, -0.30, 0.30, 0.9],
+  "base_height_mm": 60,
+  "inspection_xyz_mm": [195, 0, 95],
+  "lift_mm": 25,
+  "links_mm": [95, 90, 52],
+  "speed_us_per_tick": 3,
+  "camera": {
+    "domain": "SIMULATION_ONLY",
+    "image_size": [256, 256],
+    "pixel_to_plane": [[0, -0.2, 229.15], [0.2, 0, -25.6], [0, 0, 1]],
+    "plane_z_mm": 63,
+    "roi_px": [120, 120, 136, 136]
+  },
+  "model": "bearing_gallery_cpu"
+}

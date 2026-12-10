@@ -1,0 +1,469 @@
+{
+  "processed_frames": 40,
+  "elapsed_s": 9.952,
+  "processing_fps": 4.019,
+  "timings": {
+    "wait_ms": {
+      "median": 0.064,
+      "p95": 0.119,
+      "mean": 0.067
+    },
+    "preprocess_ms": {
+      "median": 13.5,
+      "p95": 14.503,
+      "mean": 13.28
+    },
+    "inference_ms": {
+      "median": 233.141,
+      "p95": 237.343,
+      "mean": 232.831
+    },
+    "postprocess_ms": {
+      "median": 2.522,
+      "p95": 2.912,
+      "mean": 2.528
+    },
+    "processing_ms": {
+      "median": 248.621,
+      "p95": 253.826,
+      "mean": 248.64
+    },
+    "software_frame_age_ms": {
+      "median": 269.066,
+      "p95": 303.603,
+      "mean": 275.018
+    }
+  },
+  "frames_with_candidates": 0,
+  "candidate_counts": {},
+  "mode": "camera",
+  "camera_device": "/dev/v4l/by-id/usb-Generic_Web_Camera_20250708V1.000-video-index0",
+  "camera_mode": {
+    "fourcc": "MJPG",
+    "width": 1920,
+    "height": 1080,
+    "reported_fps": 30.0
+  },
+  "camera_deliveries_during_window": 136,
+  "camera_delivery_fps_approx": 13.666,
+  "skipped_between_processed": 94,
+  "model_sha256": "4b85a432b0c347d53cd084096876f4ede8d65c863c4adc16ef07ac3b8216e1c3",
+  "labels": [
+    "bearing_front",
+    "bearing_back",
+    "bearing_tilted",
+    "gear_front",
+    "gear_back",
+    "gear_tilted"
+  ],
+  "confidence_threshold": 0.2,
+  "nms_iou_threshold": 0.7,
+  "warmup": 5,
+  "scope": "development smoke test only",
+  "physical_gate": "CLOSED",
+  "actuator_commands": 0,
+  "frame_age_scope": "software read-return to result; not sensor exposure-to-result",
+  "image_retained": false,
+  "frames": [
+    {
+      "frame_seq": 13,
+      "wait_ms": 0.032083000405691564,
+      "preprocess_ms": 12.743319999572122,
+      "inference_ms": 233.93651399965165,
+      "postprocess_ms": 2.6037309999082936,
+      "processing_ms": 249.28356499913207,
+      "software_frame_age_ms": 290.46667699913087,
+      "detections": []
+    },
+    {
+      "frame_seq": 17,
+      "wait_ms": 0.06562599992321339,
+      "preprocess_ms": 13.560284998675343,
+      "inference_ms": 229.01051200096845,
+      "postprocess_ms": 2.1353100000851555,
+      "processing_ms": 244.70610699972895,
+      "software_frame_age_ms": 269.0992810003081,
+      "detections": []
+    },
+    {
+      "frame_seq": 20,
+      "wait_ms": 0.058333998822490685,
+      "preprocess_ms": 12.823820999983582,
+      "inference_ms": 230.3597729987814,
+      "postprocess_ms": 2.1344360011426033,
+      "processing_ms": 245.3180299999076,
+      "software_frame_age_ms": 281.08163599972613,
+      "detections": []
+    },
+    {
+      "frame_seq": 24,
+      "wait_ms": 0.06941699939488899,
+      "preprocess_ms": 11.980605000644573,
+      "inference_ms": 230.10893799983023,
+      "postprocess_ms": 2.191603000028408,
+      "processing_ms": 244.2811460005032,
+      "software_frame_age_ms": 259.3309860003501,
+      "detections": []
+    },
+    {
+      "frame_seq": 27,
+      "wait_ms": 0.05600099939329084,
+      "preprocess_ms": 11.977980000665411,
+      "inference_ms": 230.47439999936614,
+      "postprocess_ms": 2.826275000188616,
+      "processing_ms": 245.27865500022017,
+      "software_frame_age_ms": 270.4779999985476,
+      "detections": []
+    },
+    {
+      "frame_seq": 30,
+      "wait_ms": 0.07116699998732656,
+      "preprocess_ms": 14.354500999615993,
+      "inference_ms": 229.67405899908044,
+      "postprocess_ms": 2.2149360011098906,
+      "processing_ms": 246.24349599980633,
+      "software_frame_age_ms": 283.64336599952367,
+      "detections": []
+    },
+    {
+      "frame_seq": 34,
+      "wait_ms": 0.05570900066231843,
+      "preprocess_ms": 12.010647000352037,
+      "inference_ms": 235.82332099977066,
+      "postprocess_ms": 2.5051470001926646,
+      "processing_ms": 250.33911500031536,
+      "software_frame_age_ms": 265.56220699967525,
+      "detections": []
+    },
+    {
+      "frame_seq": 37,
+      "wait_ms": 0.07233399992401246,
+      "preprocess_ms": 14.500919000056456,
+      "inference_ms": 233.86097100046754,
+      "postprocess_ms": 2.197436000642483,
+      "processing_ms": 250.55932600116648,
+      "software_frame_age_ms": 285.9510530015541,
+      "detections": []
+    },
+    {
+      "frame_seq": 41,
+      "wait_ms": 0.05716700070479419,
+      "preprocess_ms": 12.104855999496067,
+      "inference_ms": 235.52990300049714,
+      "postprocess_ms": 2.7323569993313868,
+      "processing_ms": 250.3671159993246,
+      "software_frame_age_ms": 266.92897000066296,
+      "detections": []
+    },
+    {
+      "frame_seq": 44,
+      "wait_ms": 0.07145900053728838,
+      "preprocess_ms": 13.517409999622032,
+      "inference_ms": 233.07608899995103,
+      "postprocess_ms": 2.087476999804494,
+      "processing_ms": 248.68097599937755,
+      "software_frame_age_ms": 284.9462530011806,
+      "detections": []
+    },
+    {
+      "frame_seq": 48,
+      "wait_ms": 0.058042000091518275,
+      "preprocess_ms": 12.131981000493397,
+      "inference_ms": 236.12840799978585,
+      "postprocess_ms": 2.634647999002482,
+      "processing_ms": 250.89503699928173,
+      "software_frame_age_ms": 266.9298439996055,
+      "detections": []
+    },
+    {
+      "frame_seq": 51,
+      "wait_ms": 0.07495899990317412,
+      "preprocess_ms": 14.078289999815752,
+      "inference_ms": 237.2215839986893,
+      "postprocess_ms": 2.5211880001734244,
+      "processing_ms": 253.8210619986785,
+      "software_frame_age_ms": 288.94853699966916,
+      "detections": []
+    },
+    {
+      "frame_seq": 55,
+      "wait_ms": 0.0647510005364893,
+      "preprocess_ms": 14.142749001621269,
+      "inference_ms": 233.69938599898887,
+      "postprocess_ms": 2.788358000543667,
+      "processing_ms": 250.6304930011538,
+      "software_frame_age_ms": 268.05364599931636,
+      "detections": []
+    },
+    {
+      "frame_seq": 58,
+      "wait_ms": 0.06504200064227916,
+      "preprocess_ms": 14.074499000344076,
+      "inference_ms": 229.28467999918212,
+      "postprocess_ms": 2.1122680009284522,
+      "processing_ms": 245.47144700045465,
+      "software_frame_age_ms": 286.1916800011386,
+      "detections": []
+    },
+    {
+      "frame_seq": 61,
+      "wait_ms": 0.06416699943656567,
+      "preprocess_ms": 13.282324998726835,
+      "inference_ms": 234.02663800152368,
+      "postprocess_ms": 2.7483989997563185,
+      "processing_ms": 250.05736200000683,
+      "software_frame_age_ms": 303.5261660006654,
+      "detections": []
+    },
+    {
+      "frame_seq": 65,
+      "wait_ms": 0.06650000068475492,
+      "preprocess_ms": 14.080623001063941,
+      "inference_ms": 237.46600300000864,
+      "postprocess_ms": 1.973141999769723,
+      "processing_ms": 253.5197680008423,
+      "software_frame_age_ms": 290.98205599984794,
+      "detections": []
+    },
+    {
+      "frame_seq": 69,
+      "wait_ms": 0.05395900006988086,
+      "preprocess_ms": 13.87791399974958,
+      "inference_ms": 234.86518699974113,
+      "postprocess_ms": 2.8224830002727685,
+      "processing_ms": 251.56558399976348,
+      "software_frame_age_ms": 268.4780240015243,
+      "detections": []
+    },
+    {
+      "frame_seq": 72,
+      "wait_ms": 0.0685420000081649,
+      "preprocess_ms": 14.162290999593097,
+      "inference_ms": 228.13754500020877,
+      "postprocess_ms": 1.9436829988990212,
+      "processing_ms": 244.2435189987009,
+      "software_frame_age_ms": 285.98576100011996,
+      "detections": []
+    },
+    {
+      "frame_seq": 75,
+      "wait_ms": 0.05454200072563253,
+      "preprocess_ms": 11.968355000135489,
+      "inference_ms": 234.1240559999278,
+      "postprocess_ms": 2.539564000471728,
+      "processing_ms": 248.63197500053502,
+      "software_frame_age_ms": 267.46418200127664,
+      "detections": []
+    },
+    {
+      "frame_seq": 78,
+      "wait_ms": 0.07058399933157489,
+      "preprocess_ms": 14.42741899882094,
+      "inference_ms": 237.36391700003878,
+      "postprocess_ms": 2.1239360012259567,
+      "processing_ms": 253.91527200008568,
+      "software_frame_age_ms": 289.48725100053707,
+      "detections": []
+    },
+    {
+      "frame_seq": 82,
+      "wait_ms": 0.05600099939329084,
+      "preprocess_ms": 13.247032999061048,
+      "inference_ms": 234.97777200100245,
+      "postprocess_ms": 2.7807739988929825,
+      "processing_ms": 251.00557899895648,
+      "software_frame_age_ms": 267.61235000049055,
+      "detections": []
+    },
+    {
+      "frame_seq": 85,
+      "wait_ms": 0.06795899935241323,
+      "preprocess_ms": 14.197873999364674,
+      "inference_ms": 229.9117689999548,
+      "postprocess_ms": 2.11576900073851,
+      "processing_ms": 246.225412000058,
+      "software_frame_age_ms": 287.7211930008343,
+      "detections": []
+    },
+    {
+      "frame_seq": 88,
+      "wait_ms": 0.1344600004813401,
+      "preprocess_ms": 13.61803600048006,
+      "inference_ms": 234.09809799886716,
+      "postprocess_ms": 2.771732000837801,
+      "processing_ms": 250.48786600018502,
+      "software_frame_age_ms": 305.0580119997903,
+      "detections": []
+    },
+    {
+      "frame_seq": 92,
+      "wait_ms": 0.07116800043149851,
+      "preprocess_ms": 14.175708000038867,
+      "inference_ms": 231.3680730003398,
+      "postprocess_ms": 2.1294769994710805,
+      "processing_ms": 247.67325799984974,
+      "software_frame_age_ms": 285.7900510007312,
+      "detections": []
+    },
+    {
+      "frame_seq": 96,
+      "wait_ms": 0.05541700011235662,
+      "preprocess_ms": 12.042439000651939,
+      "inference_ms": 235.123606000343,
+      "postprocess_ms": 2.522355998735293,
+      "processing_ms": 249.68840099973022,
+      "software_frame_age_ms": 265.29649700023583,
+      "detections": []
+    },
+    {
+      "frame_seq": 99,
+      "wait_ms": 0.06562599992321339,
+      "preprocess_ms": 14.399417999811703,
+      "inference_ms": 237.34204199899978,
+      "postprocess_ms": 2.6005230010923697,
+      "processing_ms": 254.34198299990385,
+      "software_frame_age_ms": 289.7748359991965,
+      "detections": []
+    },
+    {
+      "frame_seq": 103,
+      "wait_ms": 0.06387599933077581,
+      "preprocess_ms": 13.929246999396128,
+      "inference_ms": 235.4759429999831,
+      "postprocess_ms": 2.7521910014911555,
+      "processing_ms": 252.15738100087037,
+      "software_frame_age_ms": 269.03336199939076,
+      "detections": []
+    },
+    {
+      "frame_seq": 106,
+      "wait_ms": 0.0647509987174999,
+      "preprocess_ms": 14.63421200060111,
+      "inference_ms": 230.39827199863794,
+      "postprocess_ms": 2.160394000384258,
+      "processing_ms": 247.1928779996233,
+      "software_frame_age_ms": 288.72570199928305,
+      "detections": []
+    },
+    {
+      "frame_seq": 109,
+      "wait_ms": 0.056001001212280244,
+      "preprocess_ms": 12.046231000567786,
+      "inference_ms": 233.28929799936304,
+      "postprocess_ms": 2.5290640005550813,
+      "processing_ms": 247.8645930004859,
+      "software_frame_age_ms": 266.93801100009296,
+      "detections": []
+    },
+    {
+      "frame_seq": 112,
+      "wait_ms": 0.062417000663117506,
+      "preprocess_ms": 12.961780999830808,
+      "inference_ms": 225.37631199884345,
+      "postprocess_ms": 2.570480999565916,
+      "processing_ms": 240.90857399824017,
+      "software_frame_age_ms": 248.39980599972478,
+      "detections": []
+    },
+    {
+      "frame_seq": 115,
+      "wait_ms": 0.06416699943656567,
+      "preprocess_ms": 12.473818000216852,
+      "inference_ms": 234.04763799953798,
+      "postprocess_ms": 1.950683999893954,
+      "processing_ms": 248.4721399996488,
+      "software_frame_age_ms": 257.9860980004014,
+      "detections": []
+    },
+    {
+      "frame_seq": 118,
+      "wait_ms": 0.11870900016219821,
+      "preprocess_ms": 12.292691000766354,
+      "inference_ms": 233.10146299991175,
+      "postprocess_ms": 2.368937999563059,
+      "processing_ms": 247.76309200024116,
+      "software_frame_age_ms": 271.7278019990772,
+      "detections": []
+    },
+    {
+      "frame_seq": 122,
+      "wait_ms": 0.1370840000163298,
+      "preprocess_ms": 13.793328998872312,
+      "inference_ms": 230.25214600056643,
+      "postprocess_ms": 2.1160609994694823,
+      "processing_ms": 246.16153599890822,
+      "software_frame_age_ms": 251.6522089990758,
+      "detections": []
+    },
+    {
+      "frame_seq": 125,
+      "wait_ms": 0.055416998293367215,
+      "preprocess_ms": 11.988188000032096,
+      "inference_ms": 232.12758000045142,
+      "postprocess_ms": 4.542455999398953,
+      "processing_ms": 248.65822399988247,
+      "software_frame_age_ms": 268.5071899995819,
+      "detections": []
+    },
+    {
+      "frame_seq": 129,
+      "wait_ms": 0.05075100125395693,
+      "preprocess_ms": 14.080332000958151,
+      "inference_ms": 232.02053699969838,
+      "postprocess_ms": 2.4882300003810087,
+      "processing_ms": 248.58909900103754,
+      "software_frame_age_ms": 249.50814899966645,
+      "detections": []
+    },
+    {
+      "frame_seq": 132,
+      "wait_ms": 0.06591700002900325,
+      "preprocess_ms": 12.580569000419928,
+      "inference_ms": 233.18021399973077,
+      "postprocess_ms": 4.550915000436362,
+      "processing_ms": 250.31169800058706,
+      "software_frame_age_ms": 268.43602300141356,
+      "detections": []
+    },
+    {
+      "frame_seq": 136,
+      "wait_ms": 0.04929200076730922,
+      "preprocess_ms": 13.481827001669444,
+      "inference_ms": 231.6054909988452,
+      "postprocess_ms": 2.6328980002290336,
+      "processing_ms": 247.72021600074368,
+      "software_frame_age_ms": 248.58880700048758,
+      "detections": []
+    },
+    {
+      "frame_seq": 139,
+      "wait_ms": 0.06299999949987978,
+      "preprocess_ms": 12.804571000742726,
+      "inference_ms": 231.7393670000456,
+      "postprocess_ms": 2.7857330005645053,
+      "processing_ms": 247.32967100135284,
+      "software_frame_age_ms": 263.6893979997694,
+      "detections": []
+    },
+    {
+      "frame_seq": 142,
+      "wait_ms": 0.06737500007147901,
+      "preprocess_ms": 14.550211000823765,
+      "inference_ms": 231.80032600066625,
+      "postprocess_ms": 2.2595619993808214,
+      "processing_ms": 248.61009900087083,
+      "software_frame_age_ms": 313.470627001152,
+      "detections": []
+    },
+    {
+      "frame_seq": 146,
+      "wait_ms": 0.05600099939329084,
+      "preprocess_ms": 12.094064000848448,
+      "inference_ms": 231.8499109987897,
+      "postprocess_ms": 2.675190000445582,
+      "processing_ms": 246.61916500008374,
+      "software_frame_age_ms": 259.27265100108343,
+      "detections": []
+    }
+  ]
+}
