@@ -12,7 +12,7 @@
 | 任务 | 主目录 / 入口 | 必读文档 |
 | --- | --- | --- |
 | 实体单臂自动抓取、正反纠正、卸货 | `desktop_arm/`、`src/yolo_conveyor/arm_station/`、`tests/test_arm_station_*.py` | [实体指南](docs/handoff/robot-workcells/physical-single-arm.md)、[实体工作区](desktop_arm/README.md)、[离线验收](desktop_arm/offline/acceptance.md) |
-| 虚拟三臂协作 MAC-V1（待开发） | 建议新建 `src/yolo_conveyor/multi_arm_cell/`、`scripts/run_multi_arm_cell.py`、`tests/test_multi_arm_*.py` | [双路线交接](docs/handoff/robot-workcells/README.md)、[虚拟指南](docs/handoff/robot-workcells/virtual-three-arm.md) |
+| 虚拟三臂协作 MAC-V1 | `src/yolo_conveyor/multi_arm_cell/`、`scripts/run_multi_arm_cell.py`、`tests/test_multi_arm_*.py` | [启动与验证](docs/handoff/robot-workcells/mac-v1.md)、[原始虚拟指南](docs/handoff/robot-workcells/virtual-three-arm.md) |
 | 边缘相机/泰山派视觉 | `src/yolo_conveyor/edge_runtime/`、`scripts/*fastener*.py`、`tests/test_edge_*.py` | [边缘视觉](docs/edge-runtime/README.md) |
 | 纯软件回放/粗姿态参考 | `bearing_replay/`、`coarse_pose/`（位于 Python 包内），`scripts/run_bearing_replay.py`、`scripts/run_coarse_pose.py` | [回放设计](docs/design-docs/bearing_replay.md)、[粗姿态 MVP](docs/handoff/coarse-pose-mvp/README.md) |
 | 采集/标注/训练/审计 | `capture/`、`annotation/`、`datasets/`、`synthetic/`、`scripts/`、本地 `data/` | [数据契约与索引](docs/README.md)、[脚本索引](scripts/README.md) |
@@ -24,7 +24,7 @@
 
 ## 当前边界与证据规则
 - 实体：V3 固件、受监督 Web、离线模拟已经存在；实际几何、PWM/角度、相机标定、夹持和自动运动门禁未验收，仍 CLOSED。保留独占控制权、HALT/STOP、未知回执锁存、轨迹检查和动作后新鲜图像复检。普通三线舵机的指令位置不是实角反馈。
-- 虚拟：MAC-V1 独立新模块，MuJoCo 三 Panda、R1 上料/固定识别/R2 纠正/缓冲交接/R3 实际几何预装配。优先复用历史算法和资产，不以动画或 GT 冒充视觉物理执行。布局/验收阈值为指南中的待验证建议。
+- 虚拟：MAC-V1 独立模块，MuJoCo 三 Panda、R1 上料、I 固定 RGB、R2 正反纠正、B 缓冲交接、R3 有间隙套轴和卸料。开发包络为单种法兰轴承代理、平放正反两面、最多三件同世界连续运行。独立几何评价与机械参考均不得向视觉控制回流。布局、阈值和实际分母见 MAC-V1 验证记录。
 - 历史：A5 等已冻结；先运行 `python scripts/verify_handoff.py`，核对对应权重/资产。9 份历史协议、160 个独立源码和 41 个公开产物保留原路径和精确字节；新实验使用独立协议和结果目录，不修改冻结历史。完整指标及限制见历史交付和历史 Agent 上下文。
 - 正式真实研究仍以 [V4.1 方案与协议](docs/README.md) 为基线。Phase 1 = Experiment Protocol FROZEN + Dataset V1 Gate OPEN；当前真实门禁 CLOSED，不得以代理仿真/开发集/预训练推理/软件烟测替代。对象范围为轴承、锥齿轮或螺丝；历史瓶盖不再默认扩展。
 - GT 为 CONFORMING / NONCONFORMING / INDETERMINATE；UNCERTAIN 为系统决策。Wrong Accept = NONCONFORMING → PASS。不可观测自由度不强行输出；面类、OBB 无向轴及 3D 姿态不可混同。真值只进入独立评分，不回流视觉/规划。

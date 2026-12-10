@@ -21,6 +21,6 @@
 | A3 自动摆正 | generate_pose_cell.py、prepare_pose_cell_centers.py、train_pose_cell.py、validate_pose_cell.py、freeze_pose_cell.py、run_pose_cell.py |
 | A4 主动观察 | generate_active_pose.py、diagnose_active_pose.py、train_active_pose.py、validate_active_pose.py、freeze_active_pose.py、run_active_pose.py |
 | A5 键/销预插入 | reference_keyed_cell.py、freeze_keyed_cell.py、run_keyed_cell.py |
-| MAC-V1（待建） | run_multi_arm_cell.py（建议入口，尚不存在） |
+| MAC-V1 三 Panda 协作 | run_multi_arm_cell.py（`--mode vision` / `reference`，`--headless` / `--viewer`） |
 
 实体 Web/固件与 ARM64 部署入口位于 [desktop_arm/](../desktop_arm/README.md)，不在本目录。历史完整命令及参数见 [handoff](../docs/handoff/README.md)。冻结命令仅用于明确的新实验协议，不对既有协议重新冻结以掩盖修改。

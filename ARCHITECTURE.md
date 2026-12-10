@@ -2,7 +2,7 @@
 
 ## 当前工程路线（2026-12-10）
 
-实体单臂与虚拟三臂独立：实体 `desktop_arm/` + `arm_station/` 使用 V3 串口、受监督 Web、离线模拟和实际视觉，真实自动运动门禁 CLOSED；虚拟 MAC-V1 将在新 `multi_arm_cell/` 内构建三 Panda 同世界 MuJoCo 流水线，尚未实现。边缘 `edge_runtime/` 负责相机、RKNN 视觉和 Web，不发放运动许可。旧 `bearing_replay/`、`coarse_pose/` 是独立参考。详见 [双路线交接](docs/handoff/robot-workcells/README.md) 与 [源码索引](src/yolo_conveyor/README.md)。
+实体单臂与虚拟三臂独立。实体 `desktop_arm/` + `arm_station/` 使用 V3 串口、受监督 Web、离线模拟和实际视觉，真实自动运动门禁 CLOSED。MAC-V1 的 `multi_arm_cell/` 在同一个 MuJoCo 场景中驱动三台 Panda，使用固定 RGB、单槽许可、腕部反馈和独立几何评分完成轴承预定位。边缘 `edge_runtime/` 负责相机、RKNN 视觉和 Web。旧 `bearing_replay/`、`coarse_pose/` 是独立参考。详见 [MAC-V1 交付](docs/handoff/robot-workcells/mac-v1.md) 与 [源码索引](src/yolo_conveyor/README.md)。
 
 以下保留 V4.1 与 M4–A5 的历史研究架构和冻结证据边界。历史“实体控制在范围外”等表述只描述当时研究范围，不否定现在独立实体工程路线；正式真实实验门禁仍未开放。
 

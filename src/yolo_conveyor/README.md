@@ -24,6 +24,6 @@
 | keyed_cell/ | A5 键槽/销配合、腕部保护、退回（冻结路径） |
 | 根模块 cli/config/types/decision/geometry/label_contract/ultralytics_adapter | 单帧 OBB 入口、配置、类型、标签语义、几何、门控与 Ultralytics 接口 |
 | 根模块 photo_intake/photo_obb_proposals/real_photo_training/synthetic_bundle/synthetic_training/synthetic_video | 历史实拍摄入、标注提议、开发训练和合成演示 |
-| multi_arm_cell/（待建） | 新独立虚拟三机械臂 MAC-V1，按[指南](../../docs/handoff/robot-workcells/virtual-three-arm.md)实施 |
+| multi_arm_cell/ | 独立虚拟三机械臂 MAC-V1，含同世界场景、Panda 物理动作、固定 RGB、缓冲许可、调度、记录与独立评价。见 [启动与验证](../../docs/handoff/robot-workcells/mac-v1.md) |
 
 历史冻结约束以协议和 `python scripts/verify_handoff.py` 为准，不得移动旧路径。新开发只使用相应模块；纯算法复用应保持输入契约和独立真值边界。

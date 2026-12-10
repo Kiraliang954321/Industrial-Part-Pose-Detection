@@ -5,6 +5,7 @@
 | 目录 | 内容与入口 |
 | --- | --- |
 | [handoff/robot-workcells/](handoff/robot-workcells/README.md) | 当前两条路线：实体自动取放、虚拟三臂协作、交接图及验收 |
+| [MAC-V1 启动与验证](handoff/robot-workcells/mac-v1.md) | 三 Panda 工位、RGB 判面、物理套轴、连续批次与实际验证 |
 | [edge-runtime/](edge-runtime/README.md) | 泰山派/RKNN 实时视觉、Web、实拍训练和验证证据 |
 | [handoff/](handoff/README.md) | 历史仿真成果、环境、权重清单、冻结证据、复现方法 |
 | [handoff/coarse-pose-mvp/](handoff/coarse-pose-mvp/README.md) | 独立粗姿态转向 MVP，RGB 闭环证据 |
