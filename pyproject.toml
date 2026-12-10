@@ -9,15 +9,19 @@ description = "Single-frame conveyor OBB baseline scaffold"
 requires-python = ">=3.10"
 
 [project.optional-dependencies]
-test = ["pytest>=7"]
+test = ["pytest>=7", "httpx>=0.27,<1"]
 inference = ["ultralytics"]
 simulation = ["mujoco==3.17.0", "numpy==1.26.4", "opencv-python==4.11.0.86"]
+edge-web = ["fastapi==0.136.1", "uvicorn==0.46.0"]
 
 [project.scripts]
 yolo-conveyor = "yolo_conveyor.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"yolo_conveyor.edge_runtime" = ["dashboard.html"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

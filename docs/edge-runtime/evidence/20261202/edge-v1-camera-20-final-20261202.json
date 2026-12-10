@@ -1,0 +1,269 @@
+{
+  "processed_frames": 20,
+  "elapsed_s": 4.883,
+  "processing_fps": 4.096,
+  "timings": {
+    "wait_ms": {
+      "median": 0.065,
+      "p95": 0.079,
+      "mean": 0.068
+    },
+    "preprocess_ms": {
+      "median": 13.916,
+      "p95": 15.526,
+      "mean": 13.994
+    },
+    "inference_ms": {
+      "median": 227.973,
+      "p95": 229.97,
+      "mean": 227.435
+    },
+    "postprocess_ms": {
+      "median": 2.495,
+      "p95": 3.626,
+      "mean": 2.576
+    },
+    "processing_ms": {
+      "median": 244.49,
+      "p95": 247.081,
+      "mean": 244.005
+    },
+    "software_frame_age_ms": {
+      "median": 277.635,
+      "p95": 305.673,
+      "mean": 277.244
+    }
+  },
+  "frames_with_candidates": 0,
+  "candidate_counts": {},
+  "mode": "camera",
+  "camera_device": "/dev/v4l/by-id/usb-Generic_Web_Camera_20250708V1.000-video-index0",
+  "camera_mode": {
+    "fourcc": "MJPG",
+    "width": 1920,
+    "height": 1080,
+    "reported_fps": 30.0
+  },
+  "camera_deliveries_during_window": 70,
+  "camera_delivery_fps_approx": 14.335,
+  "skipped_between_processed": 48,
+  "model_sha256": "4b85a432b0c347d53cd084096876f4ede8d65c863c4adc16ef07ac3b8216e1c3",
+  "labels": [
+    "bearing_front",
+    "bearing_back",
+    "bearing_tilted",
+    "gear_front",
+    "gear_back",
+    "gear_tilted"
+  ],
+  "confidence_threshold": 0.2,
+  "nms_iou_threshold": 0.7,
+  "warmup": 3,
+  "scope": "development smoke test only",
+  "physical_gate": "CLOSED",
+  "actuator_commands": 0,
+  "frame_age_scope": "software read-return to result; not sensor exposure-to-result",
+  "image_retained": false,
+  "frames": [
+    {
+      "frame_seq": 6,
+      "wait_ms": 0.03704199843923561,
+      "preprocess_ms": 13.64515999921423,
+      "inference_ms": 229.08836900023744,
+      "postprocess_ms": 2.595272999315057,
+      "processing_ms": 245.32880199876672,
+      "software_frame_age_ms": 291.9938340000954,
+      "detections": []
+    },
+    {
+      "frame_seq": 9,
+      "wait_ms": 0.07175000064307824,
+      "preprocess_ms": 14.8882550001872,
+      "inference_ms": 224.6844550008973,
+      "postprocess_ms": 2.314104000106454,
+      "processing_ms": 241.88681400119094,
+      "software_frame_age_ms": 305.1513230002456,
+      "detections": []
+    },
+    {
+      "frame_seq": 13,
+      "wait_ms": 0.059792999309138395,
+      "preprocess_ms": 12.632776999453199,
+      "inference_ms": 222.8982740016363,
+      "postprocess_ms": 2.457603999573621,
+      "processing_ms": 237.98865500066313,
+      "software_frame_age_ms": 275.9184850001475,
+      "detections": []
+    },
+    {
+      "frame_seq": 17,
+      "wait_ms": 0.07554200055892579,
+      "preprocess_ms": 12.806610999177792,
+      "inference_ms": 222.90935700038972,
+      "postprocess_ms": 2.047226000286173,
+      "processing_ms": 237.76319399985368,
+      "software_frame_age_ms": 250.02788500023598,
+      "detections": []
+    },
+    {
+      "frame_seq": 20,
+      "wait_ms": 0.05600000076810829,
+      "preprocess_ms": 12.021438000374474,
+      "inference_ms": 227.81494199989538,
+      "postprocess_ms": 2.6533140007813927,
+      "processing_ms": 242.48969400105125,
+      "software_frame_age_ms": 255.5436410002585,
+      "detections": []
+    },
+    {
+      "frame_seq": 23,
+      "wait_ms": 0.06562599992321339,
+      "preprocess_ms": 13.9056209991395,
+      "inference_ms": 233.19944700051565,
+      "postprocess_ms": 2.538397000535042,
+      "processing_ms": 249.6434650001902,
+      "software_frame_age_ms": 305.4803249997349,
+      "detections": []
+    },
+    {
+      "frame_seq": 27,
+      "wait_ms": 0.06387500070559327,
+      "preprocess_ms": 13.926329000241822,
+      "inference_ms": 229.80004199962423,
+      "postprocess_ms": 2.5483140016149264,
+      "processing_ms": 246.27468500148098,
+      "software_frame_age_ms": 251.5256059996318,
+      "detections": []
+    },
+    {
+      "frame_seq": 30,
+      "wait_ms": 0.06562499947904143,
+      "preprocess_ms": 16.15176499944937,
+      "inference_ms": 228.43357199963066,
+      "postprocess_ms": 2.092143000481883,
+      "processing_ms": 246.6774799995619,
+      "software_frame_age_ms": 296.2160369988851,
+      "detections": []
+    },
+    {
+      "frame_seq": 34,
+      "wait_ms": 0.054833000831422396,
+      "preprocess_ms": 14.070122000703122,
+      "inference_ms": 229.4170799996209,
+      "postprocess_ms": 2.352020999751403,
+      "processing_ms": 245.83922300007544,
+      "software_frame_age_ms": 278.3804649989179,
+      "detections": []
+    },
+    {
+      "frame_seq": 38,
+      "wait_ms": 0.06445800136134494,
+      "preprocess_ms": 13.71253600154887,
+      "inference_ms": 228.04040099981648,
+      "postprocess_ms": 2.5453969992668135,
+      "processing_ms": 244.29833400063217,
+      "software_frame_age_ms": 253.5760400005529,
+      "detections": []
+    },
+    {
+      "frame_seq": 41,
+      "wait_ms": 0.07116799861250911,
+      "preprocess_ms": 15.492593000089983,
+      "inference_ms": 225.12983399974473,
+      "postprocess_ms": 2.448563000143622,
+      "processing_ms": 243.07098999997834,
+      "software_frame_age_ms": 299.09393600064504,
+      "detections": []
+    },
+    {
+      "frame_seq": 44,
+      "wait_ms": 0.06387500070559327,
+      "preprocess_ms": 13.942370998847764,
+      "inference_ms": 228.56978100026026,
+      "postprocess_ms": 2.527021999412682,
+      "processing_ms": 245.0391739985207,
+      "software_frame_age_ms": 276.8891600007919,
+      "detections": []
+    },
+    {
+      "frame_seq": 48,
+      "wait_ms": 0.06475000009231735,
+      "preprocess_ms": 13.397241998973186,
+      "inference_ms": 227.90594100115413,
+      "postprocess_ms": 2.6979399990523234,
+      "processing_ms": 244.00112299917964,
+      "software_frame_age_ms": 254.63742399915645,
+      "detections": []
+    },
+    {
+      "frame_seq": 51,
+      "wait_ms": 0.07320899931073654,
+      "preprocess_ms": 14.805712000452331,
+      "inference_ms": 225.79746500014153,
+      "postprocess_ms": 2.4479799994878704,
+      "processing_ms": 243.05115700008173,
+      "software_frame_age_ms": 297.8461750008137,
+      "detections": []
+    },
+    {
+      "frame_seq": 55,
+      "wait_ms": 0.07116699998732656,
+      "preprocess_ms": 13.769119999778923,
+      "inference_ms": 228.44932199950563,
+      "postprocess_ms": 2.463438000631868,
+      "processing_ms": 244.68187999991642,
+      "software_frame_age_ms": 278.8704679987859,
+      "detections": []
+    },
+    {
+      "frame_seq": 59,
+      "wait_ms": 0.06299999949987978,
+      "preprocess_ms": 14.273123999373638,
+      "inference_ms": 227.33777000030386,
+      "postprocess_ms": 2.452063001328497,
+      "processing_ms": 244.062957001006,
+      "software_frame_age_ms": 250.04859299951931,
+      "detections": []
+    },
+    {
+      "frame_seq": 62,
+      "wait_ms": 0.06329200004984159,
+      "preprocess_ms": 13.944120999440202,
+      "inference_ms": 229.32782899988524,
+      "postprocess_ms": 3.674157000205014,
+      "processing_ms": 246.94610699953046,
+      "software_frame_age_ms": 264.58421899951645,
+      "detections": []
+    },
+    {
+      "frame_seq": 65,
+      "wait_ms": 0.14320999980554916,
+      "preprocess_ms": 13.812286999382195,
+      "inference_ms": 224.25482600010582,
+      "postprocess_ms": 2.5868140000966378,
+      "processing_ms": 240.65392699958466,
+      "software_frame_age_ms": 309.3420250006602,
+      "detections": []
+    },
+    {
+      "frame_seq": 69,
+      "wait_ms": 0.07029200060060248,
+      "preprocess_ms": 14.78267099992081,
+      "inference_ms": 228.25273600028595,
+      "postprocess_ms": 2.4517710007785354,
+      "processing_ms": 245.4871780009853,
+      "software_frame_age_ms": 285.15010600131063,
+      "detections": []
+    },
+    {
+      "frame_seq": 73,
+      "wait_ms": 0.06504199882328976,
+      "preprocess_ms": 13.90299599916034,
+      "inference_ms": 227.39231100058532,
+      "postprocess_ms": 3.6239900000509806,
+      "processing_ms": 244.91929699979664,
+      "software_frame_age_ms": 264.59938599873567,
+      "detections": []
+    }
+  ]
+}

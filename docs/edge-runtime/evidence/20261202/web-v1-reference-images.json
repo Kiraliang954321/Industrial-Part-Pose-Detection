@@ -1,0 +1,96 @@
+{
+  "pid": 8535,
+  "src_sha256": {
+    "bearing_val_111000_v0.png": "3a47c4a9017d86340e6dded6d6b6df2a3a50604fcae965d08923f4a6fc172d9c",
+    "gear_val_112000_v0.png": "b06155b6f9ad471df297d3aa4c96122595d53b0f6b6f91913c0112afbfe8b866"
+  },
+  "idle_fds": [],
+  "msedge": "158.0.4370.45",
+  "error": {
+    "error": "Cannot open V4L2 camera",
+    "state": "error",
+    "stream_clients": 0,
+    "restartable": true,
+    "camera": {
+      "device": "/dev/edge-monitor-qa-missing-device",
+      "state": "closed",
+      "mode": null
+    },
+    "notice": "Cannot open V4L2 camera",
+    "device_fds": [
+      "/dev/dri/card1"
+    ]
+  },
+  "bearing_front": {
+    "count": "1",
+    "table": [
+      "bearing_front",
+      "99.5%",
+      "227, 258, 419, 373"
+    ],
+    "candidate": {
+      "class_id": 0,
+      "label": "bearing_front",
+      "confidence": 0.9951171875,
+      "xyxy": [
+        227.375,
+        258.0,
+        418.625,
+        372.5
+      ]
+    },
+    "decoded_pixels": {
+      "width": 640,
+      "height": 640,
+      "source": "blob",
+      "edges": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "active_fds": [
+      "/dev/dri/card1"
+    ],
+    "stopped_fds": [
+      "/dev/dri/card1"
+    ]
+  },
+  "gear_front": {
+    "count": "1",
+    "table": [
+      "gear_front",
+      "99.4%",
+      "238, 248, 408, 388"
+    ],
+    "candidate": {
+      "class_id": 3,
+      "label": "gear_front",
+      "confidence": 0.994140625,
+      "xyxy": [
+        237.875,
+        248.125,
+        408.125,
+        387.875
+      ]
+    },
+    "decoded_pixels": {
+      "width": 640,
+      "height": 640,
+      "source": "blob",
+      "edges": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "active_fds": [
+      "/dev/dri/card1"
+    ],
+    "stopped_fds": [
+      "/dev/dri/card1"
+    ]
+  }
+}

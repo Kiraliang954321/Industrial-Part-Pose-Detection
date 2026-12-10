@@ -1,0 +1,36 @@
+{
+  "scope": "Same-board CLI camera runs, 5 warm-up inferences followed by 80 measured frames. Summaries extracted from live CLI output.",
+  "camera_mode": {
+    "fourcc": "MJPG",
+    "width": 1920,
+    "height": 1080,
+    "reported_fps": 30
+  },
+  "model_sha256": "4b85a432b0c347d53cd084096876f4ede8d65c863c4adc16ef07ac3b8216e1c3",
+  "rows": [
+    {
+      "condition": "before_web_service",
+      "processed_frames": 80,
+      "elapsed_s": 19.471,
+      "processing_fps": 4.109,
+      "camera_frames": 276,
+      "camera_fps": 14.175,
+      "processing_median_ms": 243.54,
+      "processing_p95_ms": 248.879,
+      "inference_median_ms": 227.293,
+      "frames_with_candidates": 0
+    },
+    {
+      "condition": "after_web_measurements_service_idle",
+      "processed_frames": 80,
+      "elapsed_s": 19.538,
+      "processing_fps": 4.095,
+      "camera_frames": 279,
+      "camera_fps": 14.28,
+      "processing_median_ms": 244.593,
+      "processing_p95_ms": 248.918,
+      "inference_median_ms": 228.632,
+      "frames_with_candidates": 0
+    }
+  ]
+}

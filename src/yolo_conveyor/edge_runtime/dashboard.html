@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A1 · 视觉检测监控</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14252d; --muted: #516674; --line: #d8e1e4; --teal: #006b62;
+      --mono: "IBM Plex Mono", Consolas, "SFMono-Regular", monospace;
+      font-family: Inter, "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+      color: var(--ink); background: #f1f5f5;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, p, dl, dd { margin: 0; }
+    [hidden] { display: none !important; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, summary:focus-visible { outline: 3px solid #218cdb; outline-offset: 4px; }
+    .wrap { width: min(1256px, 100%); margin: 0 auto; padding-inline: clamp(16px, 3vw, 44px); }
+    header { background: #132a32; border-bottom: 3px solid #2b9e8e; color: #f4fbfa; }
+    header .wrap, .brand, .gate, .toolbar, .actions, .panel-head, .state, .preview-foot,
+    .system-item, .mode-line { display: flex; align-items: center; }
+    header .wrap, .toolbar, .panel-head, .preview-foot, .system-item, .mode-line { justify-content: space-between; }
+    header .wrap { min-height: 62px; gap: 12px; }
+    .brand { gap: 12px; font-size: .95rem; font-weight: 650; }
+    .brand .chip { padding: 4px 7px; color: #9defd9; border: 1px solid #649e95; border-radius: 3px; font: bold 1rem var(--mono); }
+    .hardware { margin-inline-start: 2px; padding-inline-start: 14px; border-inline-start: 1px solid #446069; color: #bacacb; font-size: .78rem; }
+    .gate { gap: 8px; color: #dae5e8; font-size: .78rem; white-space: nowrap; }
+    .gate b { color: #ffe0a3; font: 600 .78rem var(--mono); background: #3b3526; padding: 5px 8px; border: 1px solid #70603b; border-radius: 3px; }
+    main { padding-block: 26px 30px; }
+    .toolbar { gap: 16px; margin-bottom: 20px; }
+    h1 { font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 650; letter-spacing: -.04em; }
+    .sub { margin-top: 4px; color: var(--muted); font-size: .83rem; }
+    .actions { gap: 8px; flex-wrap: wrap; }
+    .actions button { padding: 9px 15px; border: 1px solid #aebfc3; border-radius: 5px; color: var(--ink); background: #fff; font-size: .86rem; font-weight: 600; }
+    .actions #start { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .actions button:hover:enabled { filter: brightness(.91); }
+    .actions button:disabled { opacity: .48; cursor: default; }
+    .notice { padding: 11px 14px; margin-bottom: 14px; color: #793017; background: #fff1e6; border-left: 3px solid #bd602f; font-size: .85rem; overflow-wrap: anywhere; }
+    .columns { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(282px, 1fr); gap: 16px; align-items: start; }
+    .stack { display: grid; gap: 16px; min-width: 0; }
+    .panel { min-width: 0; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 7px; }
+    .panel-head { min-height: 47px; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+    h2, summary { font-size: .94rem; font-weight: 650; }
+    .state { gap: 7px; font-size: .79rem; color: var(--muted); }
+    .state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #82909a; }
+    .state[data-state=running] { color: var(--teal); }
+    .state[data-state=running]::before { background: #14957a; }
+    .state[data-state=starting]::before, .state[data-state=stopping]::before { background: #bc7d1d; }
+    .state[data-state=error]::before, .state[data-state=offline]::before { background: #b34d33; }
+    .viewport { position: relative; aspect-ratio: 16/9; background: #102129; color: #d3e2e4; overflow: hidden; }
+    .empty-feed, .viewport img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .empty-feed { display: grid; place-content: center; justify-items: center; gap: 14px; font-size: .91rem; }
+    .reticle { width: 42px; height: 32px; border: 1px dashed #69918e; border-radius: 4px; display: grid; place-items: center; }
+    .reticle::after { content: "+"; color: #81aaa5; font: 16px var(--mono); }
+    .viewport img { object-fit: contain; color: transparent; }
+    .preview-foot { min-height: 38px; padding: 8px 16px; gap: 12px; color: var(--muted); font-size: .75rem; }
+    .mono, .preview-foot output, td:nth-child(n+2), .value, dd { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .count { color: var(--teal); font: 600 .9rem var(--mono); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .83rem; }
+    th, td { padding: 10px 16px; border-bottom: 1px solid #e9eeee; }
+    th { color: var(--muted); font-size: .74rem; font-weight: 500; background: #f7f9f9; }
+    tr:last-child td { border-bottom: 0; }
+    .none { padding: 16px; color: var(--muted); font-size: .81rem; }
+    .fps { display: grid; grid-template-columns: 1fr 1fr; padding: 15px 16px; }
+    .fps > div + div { border-inline-start: 1px solid var(--line); padding-inline-start: 16px; }
+    .label, dt { color: var(--muted); font-size: .79rem; }
+    .value { display: block; margin-top: 5px; font-size: clamp(1.35rem, 3vw, 1.8rem); color: var(--teal); font-weight: 600; }
+    .unit { margin-inline-start: 4px; font: .68rem var(--mono); color: var(--muted); }
+    .details { padding: 8px 16px 12px; }
+    .details > div, .system-item { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 5px 0; }
+    .timings { padding-top: 10px; border-top: 1px solid var(--line); }
+    dd { font-size: .81rem; text-align: right; }
+    .device { padding: 11px 16px; }
+    .bar { height: 3px; margin: 3px 0 7px; border-radius: 2px; background: #e8eeef; overflow: hidden; }
+    .bar > span { display: block; width: 0; height: 100%; background: #51968b; }
+    .config summary { padding: 14px 16px; cursor: pointer; }
+    .config[open] summary { border-bottom: 1px solid var(--line); }
+    .config .details > div { display: grid; grid-template-columns: auto minmax(0,1fr); }
+    .config dd { overflow-wrap: anywhere; }
+    footer { margin-top: 16px; color: var(--muted); font-size: .75rem; }
+    @media (max-width: 810px) {
+      .columns { grid-template-columns: 1fr; }
+      .hardware { display: none; }
+    }
+    @media (max-width: 480px) {
+      .toolbar { align-items: start; flex-direction: column; gap: 12px; }
+      .panel-head, .preview-foot, td, th { padding-inline: 12px; }
+      .brand { gap: 7px; }
+      .gate { gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand"><span class="chip">A1</span>边缘视觉工作站<span class="hardware">泰山派 1M · RK3566</span></div>
+      <div class="gate"><span>真实门禁</span><b>CLOSED</b></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="toolbar">
+      <div><h1>实时检测监控</h1><p class="sub">开发候选仅供观察，机械臂执行许可关闭。</p></div>
+      <div class="actions">
+        <button id="start" disabled>启动检测</button><button id="stop" disabled>停止检测</button>
+      </div>
+    </div>
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <div class="columns">
+      <div class="stack">
+        <section class="panel" aria-labelledby="preview-title">
+          <div class="panel-head"><h2 id="preview-title">实时画面</h2><span id="state" class="state" role="status">连接中</span></div>
+          <div class="viewport" id="viewport">
+            <div class="empty-feed"><span class="reticle" aria-hidden="true"></span><span id="preview-message">正在连接工作站</span></div>
+          </div>
+          <div class="preview-foot"><span id="camera-mode">相机模式待获取</span><span>已检测 <output id="processed-frames">—</output> 帧</span></div>
+        </section>
+        <section class="panel" aria-labelledby="result-title">
+          <div class="panel-head"><h2 id="result-title">当前检测候选</h2><span class="count"><span id="count">—</span> 个</span></div>
+          <div class="table-scroll" id="candidate-table" hidden>
+            <table><thead><tr><th>类别</th><th>置信度</th><th>原图坐标 (xyxy)</th></tr></thead><tbody id="rows"></tbody></table>
+          </div>
+          <p id="no-candidates" class="none">等待检测结果</p>
+        </section>
+      </div>
+      <aside class="stack">
+        <section class="panel" aria-labelledby="perf-title">
+          <div class="panel-head"><h2 id="perf-title">管线性能</h2></div>
+          <div class="fps">
+            <div><span class="label">实际检测</span><span class="value"><span id="detection-fps">—</span><small class="unit">FPS</small></span></div>
+            <div><span class="label">摄像头交付</span><span class="value"><span id="camera-fps">—</span><small class="unit">FPS</small></span></div>
+          </div>
+          <dl class="details timings">
+            <div><dt>预处理</dt><dd id="preprocess">—</dd></div>
+            <div><dt>模型推理</dt><dd id="inference">—</dd></div>
+            <div><dt>后处理</dt><dd id="postprocess">—</dd></div>
+          </dl>
+        </section>
+        <section class="panel" aria-labelledby="device-title">
+          <div class="panel-head"><h2 id="device-title">设备状态</h2></div>
+          <div class="device">
+            <div class="system-item"><span class="label">CPU 使用率</span><span id="cpu" class="mono">—</span></div>
+            <div class="bar" aria-hidden="true"><span id="cpu-bar"></span></div>
+            <div class="system-item"><span class="label">内存用量</span><span id="memory" class="mono">—</span></div>
+            <div class="bar" aria-hidden="true"><span id="memory-bar"></span></div>
+            <div class="system-item"><span class="label">芯片温度</span><span id="temperature" class="mono">—</span></div>
+          </div>
+        </section>
+        <details class="panel config" open>
+          <summary>模型与相机</summary>
+          <dl class="details">
+            <div><dt>检测模型</dt><dd id="model">—</dd></div>
+            <div><dt>置信度 / NMS IoU</dt><dd id="thresholds">—</dd></div>
+            <div><dt>模型校验</dt><dd id="verification">—</dd></div>
+            <div><dt>模型 SHA256</dt><dd id="hash">—</dd></div>
+            <div><dt>摄像头状态</dt><dd id="camera-state">—</dd></div>
+            <div><dt>摄像头设备</dt><dd id="camera">—</dd></div>
+            <div><dt>推流客户端</dt><dd id="clients">—</dd></div>
+          </dl>
+        </details>
+      </aside>
+    </div>
+    <footer>最近状态更新 <time id="updated" class="mono">—</time></footer>
+  </main>
+  <script>
+    'use strict';
+    const el = id => document.getElementById(id);
+    const states = {idle:'待机', starting:'正在启动', running:'检测中', stopping:'正在停止', error:'检测异常', offline:'连接中断'};
+    const cameraStates = {closed:'已关闭', opening:'正在打开', open:'采集中', releasing:'正在释放', release_unconfirmed:'资源释放未确认'};
+    const messages = {idle:'相机待机，启动检测以查看画面', starting:'正在初始化相机与模型', running:'等待实时画面',
+      stopping:'正在停止检测', error:'检测中断，请查看异常信息', offline:'与工作站的连接已中断'};
+    let currentState = 'offline';
+    let restartable = false;
+    let preview = null;
+    let retryStreamAt = 0;
+    let currentSession = null;
+    let timer = null;
+    let requestId = 0;
+    let busy = false;
+    let controlError = '';
+    let active = true;
+    const fmt = (v, places, unit = '') => Number.isFinite(v) ? v.toFixed(places) + unit : '—';
+    const set = (id, value) => { el(id).textContent = value ?? '—'; };
+
+    function closeStream() {
+      if (!preview) return;
+      const stream = preview;
+      preview = null;
+      stream.controller.abort();
+      clearTimeout(stream.watchdog);
+      stream.img.onerror = null;
+      stream.img.removeAttribute('src');
+      stream.img.remove();
+      if (stream.url) URL.revokeObjectURL(stream.url);
+    }
+
+    // Each server part declares its JPEG byte count. Network chunks can split or
+    // combine any number of MIME headers and images.
+    async function* jpegFrames(reader) {
+      let header = '', bytes = null, offset = 0;
+      while (true) {
+        const {value, done} = await reader.read();
+        if (done) return;
+        let cursor = 0;
+        while (cursor < value.length) {
+          if (bytes === null) {
+            header += String.fromCharCode(value[cursor++]);
+            if (header.length > 1024) throw new Error('Oversized MJPEG header');
+            if (!header.endsWith('\r\n\r\n')) continue;
+            const length = Number(header.match(/\r\nContent-Length:\s*(\d+)\r\n/i)?.[1]);
+            if (!header.trimStart().startsWith('--frame\r\n') || !Number.isInteger(length) || length < 1 || length > 1024 * 1024)
+              throw new Error('Invalid MJPEG part');
+            bytes = new Uint8Array(length);
+            offset = 0;
+            header = '';
+          } else {
+            const size = Math.min(bytes.length - offset, value.length - cursor);
+            bytes.set(value.subarray(cursor, cursor + size), offset);
+            cursor += size;
+            offset += size;
+            if (offset === bytes.length) {
+              yield new Blob([bytes], {type:'image/jpeg'});
+              bytes = null;
+            }
+          }
+        }
+      }
+    }
+
+    function loseStream(stream) {
+      if (preview !== stream) return;
+      closeStream();
+      retryStreamAt = Date.now() + 1800;
+      set('preview-message', '视频流中断，正在重新连接');
+    }
+
+    async function readStream(stream) {
+      // Reset only on complete frames, so a stalled partial frame expires too.
+      const arm = () => {
+        clearTimeout(stream.watchdog);
+        stream.watchdog = setTimeout(() => loseStream(stream), 5000);
+      };
+      arm();
+      try {
+        const response = await fetch('/stream.mjpg', {signal:stream.controller.signal, cache:'no-store'});
+        if (!response.ok || !response.body) throw new Error('MJPEG request failed');
+        const reader = response.body.getReader();
+        try {
+          for await (const frame of jpegFrames(reader)) {
+            if (preview !== stream) break;
+            const previous = stream.url;
+            stream.url = URL.createObjectURL(frame);
+            stream.img.src = stream.url;
+            if (!stream.img.isConnected) el('viewport').append(stream.img);
+            if (previous) URL.revokeObjectURL(previous);
+            arm();
+          }
+        } finally {
+          reader.releaseLock();
+        }
+      } catch {
+        // Aborts, parse failures and network errors all invalidate the last image.
+      } finally {
+        loseStream(stream);
+      }
+    }
+
+    function updateStream(wanted, session) {
+      if (!wanted || session !== currentSession) {
+        closeStream();
+        retryStreamAt = 0;
+      }
+      currentSession = session;
+      if (!wanted || !active || document.hidden || preview) return;
+      if (Date.now() < retryStreamAt) {
+        set('preview-message', '视频流中断，正在重新连接');
+        return;
+      }
+      const img = document.createElement('img');
+      img.alt = '相机画面与检测候选框';
+      const stream = {img, controller:new AbortController(), watchdog:null, url:null};
+      preview = stream;
+      img.onerror = () => loseStream(stream);
+      readStream(stream);
+    }
+
+    function buttons() {
+      el('start').disabled = busy || !restartable || !['idle', 'error'].includes(currentState);
+      el('stop').disabled = busy || !['starting', 'running'].includes(currentState);
+    }
+
+    function showNotice(messages) {
+      const message = messages.filter(Boolean).join(' · ');
+      set('notice', message);
+      el('notice').hidden = !message;
+    }
+
+    function candidates(list, ready) {
+      set('count', ready ? list.length : '—');
+      const fragment = document.createDocumentFragment();
+      for (const candidate of list) {
+        const row = document.createElement('tr');
+        const box = (candidate.xyxy || []).map(Math.round).join(', ');
+        for (const value of [candidate.label, fmt(100 * candidate.confidence, 1, '%'), box]) {
+          const cell = document.createElement('td');
+          cell.textContent = value;
+          row.append(cell);
+        }
+        fragment.append(row);
+      }
+      el('rows').replaceChildren(fragment);
+      el('candidate-table').hidden = !list.length;
+      el('no-candidates').hidden = !!list.length;
+      set('no-candidates', ready ? '当前帧无达到阈值的候选' : '等待检测结果');
+    }
+
+    function bar(id, percent) {
+      el(id).style.width = (Number.isFinite(percent) ? Math.max(0, Math.min(100, percent)) : 0) + '%';
+    }
+
+    function render(data) {
+      const {state, model = {}, camera = {}, device = {}, metrics = {}} = data;
+      const running = state === 'running';
+      currentState = state;
+      restartable = data.restartable === true;
+      set('state', states[state] || state);
+      el('state').dataset.state = state;
+      set('preview-message', messages[state]);
+      buttons();
+      showNotice([state === 'offline' && '无法读取工作站状态，正在重试。', data.error,
+        data.restartable === false && '检测启动已锁定，请检查板端进程及资源释放状态。', controlError]);
+      const fresh = running && !data.result_stale;
+      const m = fresh ? metrics : {};
+      updateStream(fresh, data.session_id);
+      let waiting = '';
+      if (running && !fresh) {
+        waiting = '等待新检测结果' + (Number.isFinite(data.result_age_s) ? '（最近一帧 ' + fmt(data.result_age_s, 1, ' 秒前）') : '');
+        set('preview-message', waiting);
+      }
+      set('processed-frames', m.processed_frames);
+      set('detection-fps', fmt(m.detection_fps, 2));
+      set('camera-fps', fmt(m.camera_fps, 2));
+      for (const key of ['preprocess', 'inference', 'postprocess']) set(key, fmt(m[key + '_ms'], 1, ' ms'));
+      const ready = fresh && m.processed_frames > 0;
+      candidates(ready ? data.detections || [] : [], ready);
+      if (waiting) set('no-candidates', waiting);
+      set('cpu', fmt(device.cpu_percent, 1, '%'));
+      bar('cpu-bar', device.cpu_percent);
+      const hasMemory = Number.isFinite(device.memory_used_mib) && device.memory_total_mib > 0;
+      set('memory', hasMemory ? fmt(device.memory_used_mib, 0) + ' / ' + fmt(device.memory_total_mib, 0, ' MiB') : '—');
+      bar('memory-bar', hasMemory ? 100 * device.memory_used_mib / device.memory_total_mib : 0);
+      set('temperature', fmt(device.temperature_c, 1, ' °C'));
+      set('model', model.name);
+      set('thresholds', fmt(model.confidence_threshold, 2) + ' / ' + fmt(model.nms_iou_threshold, 2));
+      set('verification', typeof model.verified === 'boolean' ? (model.verified ? '已核验 SHA256' : '显示预期哈希，待核验') : '—');
+      set('hash', model.sha256);
+      set('camera-state', cameraStates[camera.state] || camera.state);
+      set('camera', camera.device);
+      set('clients', data.stream_clients);
+      const mode = running && camera.mode;
+      set('camera-mode', mode ? mode.fourcc + ' · ' + mode.width + ' × ' + mode.height + ' · 协商 ' + fmt(mode.reported_fps, 0, ' FPS') : '相机模式待获取');
+      if (state !== 'offline') set('updated', new Date().toLocaleTimeString('zh-CN', {hour12: false}));
+    }
+
+    async function request(path, options, timeout) {
+      const controller = new AbortController();
+      const abort = setTimeout(() => controller.abort(), timeout);
+      try {
+        const response = await fetch(path, {...options, cache:'no-store', signal:controller.signal});
+        if (!response.ok) {
+          const error = await response.json().catch(() => ({}));
+          throw new Error(error.detail || 'HTTP ' + response.status);
+        }
+        return await response.json();
+      } finally {
+        clearTimeout(abort);
+      }
+    }
+
+    async function poll() {
+      clearTimeout(timer);
+      if (!active) return;
+      const id = ++requestId;
+      try {
+        const data = await request('/api/status', {}, 3500);
+        if (active && id === requestId) render(data);
+      } catch {
+        if (active && id === requestId) render({state:'offline'});
+      } finally {
+        if (active && id === requestId) timer = setTimeout(poll, 1000);
+      }
+    }
+
+    async function control(action) {
+      if (busy) return;
+      busy = true;
+      buttons();
+      controlError = '';
+      try {
+        await request('/api/' + action, {method:'POST', headers:{'X-Monitor-Control':'1'}}, 12000);
+      } catch (error) {
+        controlError = '操作未确认，请核对当前状态。' + error.message;
+      } finally {
+        try { await poll(); } finally { busy = false; buttons(); }
+      }
+    }
+    el('start').addEventListener('click', () => control('start'));
+    el('stop').addEventListener('click', () => control('stop'));
+    window.addEventListener('pagehide', () => { active = false; ++requestId; clearTimeout(timer); closeStream(); });
+    window.addEventListener('pageshow', () => { active = true; poll(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) closeStream();
+      else if (active) poll();
+    });
+  </script>
+</body>
+</html>

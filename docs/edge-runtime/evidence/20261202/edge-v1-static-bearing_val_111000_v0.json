@@ -1,0 +1,128 @@
+{
+  "processed_frames": 3,
+  "elapsed_s": 0.743,
+  "processing_fps": 4.035,
+  "timings": {
+    "wait_ms": {
+      "median": 0.0,
+      "p95": 0.0,
+      "mean": 0.0
+    },
+    "preprocess_ms": {
+      "median": 2.313,
+      "p95": 2.343,
+      "mean": 2.213
+    },
+    "inference_ms": {
+      "median": 241.863,
+      "p95": 246.586,
+      "mean": 242.063
+    },
+    "postprocess_ms": {
+      "median": 3.52,
+      "p95": 3.554,
+      "mean": 3.45
+    },
+    "processing_ms": {
+      "median": 247.45,
+      "p95": 252.093,
+      "mean": 247.726
+    },
+    "software_frame_age_ms": {
+      "median": 247.514,
+      "p95": 252.147,
+      "mean": 247.782
+    }
+  },
+  "frames_with_candidates": 3,
+  "candidate_counts": {
+    "bearing_front": 3
+  },
+  "mode": "image",
+  "image": "models/a1-edge-20261202/bearing_val_111000_v0.png",
+  "model_sha256": "4b85a432b0c347d53cd084096876f4ede8d65c863c4adc16ef07ac3b8216e1c3",
+  "labels": [
+    "bearing_front",
+    "bearing_back",
+    "bearing_tilted",
+    "gear_front",
+    "gear_back",
+    "gear_tilted"
+  ],
+  "confidence_threshold": 0.2,
+  "nms_iou_threshold": 0.7,
+  "warmup": 2,
+  "scope": "development smoke test only",
+  "physical_gate": "CLOSED",
+  "actuator_commands": 0,
+  "frame_age_scope": "software read-return to result; not sensor exposure-to-result",
+  "image_retained": false,
+  "frames": [
+    {
+      "frame_seq": 1,
+      "wait_ms": 0,
+      "preprocess_ms": 2.313228000275558,
+      "inference_ms": 241.8629220010189,
+      "postprocess_ms": 3.273403999628499,
+      "processing_ms": 247.44955400092294,
+      "software_frame_age_ms": 247.51401299909048,
+      "detections": [
+        {
+          "class_id": 0,
+          "label": "bearing_front",
+          "confidence": 0.9951171875,
+          "xyxy": [
+            227.375,
+            258.0,
+            418.625,
+            372.5
+          ]
+        }
+      ]
+    },
+    {
+      "frame_seq": 2,
+      "wait_ms": 0,
+      "preprocess_ms": 1.9786840002780082,
+      "inference_ms": 247.11121799919056,
+      "postprocess_ms": 3.5195729997212766,
+      "processing_ms": 252.60947499918984,
+      "software_frame_age_ms": 252.6622680015862,
+      "detections": [
+        {
+          "class_id": 0,
+          "label": "bearing_front",
+          "confidence": 0.9951171875,
+          "xyxy": [
+            227.375,
+            258.0,
+            418.625,
+            372.5
+          ]
+        }
+      ]
+    },
+    {
+      "frame_seq": 3,
+      "wait_ms": 0,
+      "preprocess_ms": 2.3464790010621073,
+      "inference_ms": 237.21400700014783,
+      "postprocess_ms": 3.558364000127767,
+      "processing_ms": 243.1188500013377,
+      "software_frame_age_ms": 243.17105899899616,
+      "detections": [
+        {
+          "class_id": 0,
+          "label": "bearing_front",
+          "confidence": 0.9951171875,
+          "xyxy": [
+            227.375,
+            258.0,
+            418.625,
+            372.5
+          ]
+        }
+      ]
+    }
+  ]
+}
