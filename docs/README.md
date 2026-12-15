@@ -1,5 +1,7 @@
 # 项目文档索引
 
+虚拟最新开发输入：[MAC-V2 复杂视觉与多臂并发](handoff/robot-workcells/mac-v2.md) · [V2 Agent 指令](handoff/robot-workcells/agent-start-v2.md)（待实现）。
+
 先按当前任务选目录，不按文档数量判断优先级。以下为 2026-12-10 整理后的入口；历史文件仍保持原路径。
 
 | 目录 | 内容与入口 |

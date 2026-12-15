@@ -6,6 +6,8 @@
 
 ## 当前开发路线
 
+虚拟后续开发（待实现）：[MAC-V2 复杂视觉与多臂并发](docs/handoff/robot-workcells/mac-v2.md)，保留 MAC-V1 作为基线。
+
 | 路线 | 当前能力 / 下一步 | 开发入口 |
 | --- | --- | --- |
 | 实体单机械臂 | Arduino Nano V3、受监督 Web 操作、离线闭环已实现；下一步实际标定、自动抓取、纠正、卸货 | [桌面机械臂](desktop_arm/README.md) · [实体指南](docs/handoff/robot-workcells/physical-single-arm.md) |
