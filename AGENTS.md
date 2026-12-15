@@ -9,6 +9,8 @@
 
 ## 当前任务路由与目录索引
 
+虚拟后续任务 MAC-V2（待开发）：先读 [V2 实施与验收](docs/handoff/robot-workcells/mac-v2.md)，在独立分支扩展 multi_arm_cell，保留 V1 入口及回归；不触及实体与冻结历史。
+
 | 任务 | 主目录 / 入口 | 必读文档 |
 | --- | --- | --- |
 | 实体单臂自动抓取、正反纠正、卸货 | `desktop_arm/`、`src/yolo_conveyor/arm_station/`、`tests/test_arm_station_*.py` | [实体指南](docs/handoff/robot-workcells/physical-single-arm.md)、[实体工作区](desktop_arm/README.md)、[离线验收](desktop_arm/offline/acceptance.md) |
