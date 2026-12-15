@@ -3,12 +3,12 @@
 
 ## 分工与入口
 
-当前虚拟后续任务（2026-12-15，待开发）：[MAC-V2 复杂视觉与多臂并发指南](mac-v2.md) · [V2 Agent 开工指令](agent-start-v2.md)。MAC-V1 保持可运行基线。
+虚拟三臂当前入口为 [MAC-V2 启动与验证](mac-v2-run.md)。保留 [MAC-V2 原始需求](mac-v2.md)、[V2 开工指令](agent-start-v2.md)和 MAC-V1 独立基线。下图为早期概念布局，V2 实测坐标见运行记录。
 
 | 路线 | 负责人建议 | 目标 | 交付入口 |
 | --- | --- | --- | --- |
 | 实体单臂 | kun | 固定相机、桌面随机取件、识别确认、姿态纠正、正确卸货 | [实体实施指南](physical-single-arm.md) |
-| 虚拟三臂 | 同伴及其 Agent | 连续上料、独立识别、调整姿态、交接、实际模拟使用/预装配 | [MAC-V1 启动与验证](mac-v1.md) · [原始虚拟实施指南](virtual-three-arm.md) |
+| 虚拟三臂 | 同伴及其 Agent | 连续上料、独立识别、调整姿态、交接、实际模拟使用/预装配 | [MAC-V2 启动与验证](mac-v2-run.md) · [MAC-V1 基线](mac-v1.md) · [原始虚拟实施指南](virtual-three-arm.md) |
 | 虚拟 Agent 启动 | 同伴 | 直接按任务和验收矩阵开发 | [Agent 开工指令](agent-start.md) |
 
 ![虚拟三臂布局](workcell-layout.svg)

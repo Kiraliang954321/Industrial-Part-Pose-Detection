@@ -22,5 +22,8 @@
 | A4 主动观察 | generate_active_pose.py、diagnose_active_pose.py、train_active_pose.py、validate_active_pose.py、freeze_active_pose.py、run_active_pose.py |
 | A5 键/销预插入 | reference_keyed_cell.py、freeze_keyed_cell.py、run_keyed_cell.py |
 | MAC-V1 三 Panda 协作 | run_multi_arm_cell.py（`--mode vision` / `reference`，`--headless` / `--viewer`） |
+| MAC-V2 混合散件与三臂并发 | [run_multi_arm_cell_v2.py](run_multi_arm_cell_v2.py) 支持 `--viewer`、`--record`、`--parallel` 和 `--serial`。[validate_multi_arm_cell_v2.py](validate_multi_arm_cell_v2.py) 按 `freeze`、`run`、`report` 验证，[说明](../docs/handoff/robot-workcells/mac-v2-run.md) |
+| MAC-V2 离线图表 | [plot_multi_arm_cell_v2.py](plot_multi_arm_cell_v2.py) 只读已完成的验收记录，输出串并行对照、腕部传感曲线及实际识别帧 |
+| MAC-V2 光学复算 | [replay_multi_arm_cell_v2.py](replay_multi_arm_cell_v2.py) 从归档 RGB、相机标定和 R3 的 TCP 采样重建检测，不创建仿真世界 |
 
 实体 Web/固件与 ARM64 部署入口位于 [desktop_arm/](../desktop_arm/README.md)，不在本目录。历史完整命令及参数见 [handoff](../docs/handoff/README.md)。冻结命令仅用于明确的新实验协议，不对既有协议重新冻结以掩盖修改。

@@ -9,11 +9,12 @@
 
 ## 当前任务路由与目录索引
 
-虚拟后续任务 MAC-V2（待开发）：先读 [V2 实施与验收](docs/handoff/robot-workcells/mac-v2.md)，在独立分支扩展 multi_arm_cell，保留 V1 入口及回归；不触及实体与冻结历史。
+虚拟路线保留 V1 独立入口。开发 V2 前先读 [V2 实施与验收](docs/handoff/robot-workcells/mac-v2.md)和[运行记录](docs/handoff/robot-workcells/mac-v2-run.md)，不触及实体与冻结历史。
 
 | 任务 | 主目录 / 入口 | 必读文档 |
 | --- | --- | --- |
 | 实体单臂自动抓取、正反纠正、卸货 | `desktop_arm/`、`src/yolo_conveyor/arm_station/`、`tests/test_arm_station_*.py` | [实体指南](docs/handoff/robot-workcells/physical-single-arm.md)、[实体工作区](desktop_arm/README.md)、[离线验收](desktop_arm/offline/acceptance.md) |
+| 虚拟三臂协作 MAC-V2 | `src/yolo_conveyor/multi_arm_cell/v2/`、`scripts/{run,validate,replay,plot}_multi_arm_cell_v2.py`、`tests/test_multi_arm_v2_*.py` | [启动与验证](docs/handoff/robot-workcells/mac-v2-run.md)、[原始需求](docs/handoff/robot-workcells/mac-v2.md) |
 | 虚拟三臂协作 MAC-V1 | `src/yolo_conveyor/multi_arm_cell/`、`scripts/run_multi_arm_cell.py`、`tests/test_multi_arm_*.py` | [启动与验证](docs/handoff/robot-workcells/mac-v1.md)、[原始虚拟指南](docs/handoff/robot-workcells/virtual-three-arm.md) |
 | 边缘相机/泰山派视觉 | `src/yolo_conveyor/edge_runtime/`、`scripts/*fastener*.py`、`tests/test_edge_*.py` | [边缘视觉](docs/edge-runtime/README.md) |
 | 纯软件回放/粗姿态参考 | `bearing_replay/`、`coarse_pose/`（位于 Python 包内），`scripts/run_bearing_replay.py`、`scripts/run_coarse_pose.py` | [回放设计](docs/design-docs/bearing_replay.md)、[粗姿态 MVP](docs/handoff/coarse-pose-mvp/README.md) |
@@ -25,6 +26,7 @@
 新任务禁止把代码散落根目录；新功能优先所属模块、对应测试及文档。不得强制实体与虚拟共用运行时。新增目录/入口时更新本索引及相应目录 README。
 
 ## 当前边界与证据规则
+- MAC-V2 在独立子包中复用 V1 机器人。仅初始化时可写场景内零件的自由关节，控制使用固定 RGB、标定、公开配方、编码器及接触反馈。仿真真值仅用于独立评分，禁止进入目标选择与动作规划。所有机械臂共用单一 `mj_step` 调用点。保留串行配对和全部拒绝、停止、未处理记录。验证前冻结用例与源码，输出写入 `runs/multi-arm-cell-v2/`。
 - 实体：V3 固件、受监督 Web、离线模拟已经存在；实际几何、PWM/角度、相机标定、夹持和自动运动门禁未验收，仍 CLOSED。保留独占控制权、HALT/STOP、未知回执锁存、轨迹检查和动作后新鲜图像复检。普通三线舵机的指令位置不是实角反馈。
 - 虚拟：MAC-V1 独立模块，MuJoCo 三 Panda、R1 上料、I 固定 RGB、R2 正反纠正、B 缓冲交接、R3 有间隙套轴和卸料。开发包络为单种法兰轴承代理、平放正反两面、最多三件同世界连续运行。独立几何评价与机械参考均不得向视觉控制回流。布局、阈值和实际分母见 MAC-V1 验证记录。
 - 历史：A5 等已冻结；先运行 `python scripts/verify_handoff.py`，核对对应权重/资产。9 份历史协议、160 个独立源码和 41 个公开产物保留原路径和精确字节；新实验使用独立协议和结果目录，不修改冻结历史。完整指标及限制见历史交付和历史 Agent 上下文。

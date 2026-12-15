@@ -1,6 +1,8 @@
 # 项目架构与历史研究基线
 
-## 当前工程路线（2026-12-10）
+## 当前工程路线（2026-12-15）
+
+[MAC-V2](docs/handoff/robot-workcells/mac-v2-run.md) 位于 `multi_arm_cell/v2/`。固定多视角 RGB 产生独立于任务编号的视觉轨迹，三个可恢复动作序列经资源调度和组合轨迹检查后，由一个物理时钟推进。相机采集和原生窗口在同一线程执行。独立评价接收事件、接触和真实几何，结果只写入证据及只读展示。V1 入口与运行方式保留。
 
 实体单臂与虚拟三臂独立。实体 `desktop_arm/` + `arm_station/` 使用 V3 串口、受监督 Web、离线模拟和实际视觉，真实自动运动门禁 CLOSED。MAC-V1 的 `multi_arm_cell/` 在同一个 MuJoCo 场景中驱动三台 Panda，使用固定 RGB、单槽许可、腕部反馈和独立几何评分完成轴承预定位。边缘 `edge_runtime/` 负责相机、RKNN 视觉和 Web。旧 `bearing_replay/`、`coarse_pose/` 是独立参考。详见 [MAC-V1 交付](docs/handoff/robot-workcells/mac-v1.md) 与 [源码索引](src/yolo_conveyor/README.md)。
 

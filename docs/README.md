@@ -1,6 +1,6 @@
 # 项目文档索引
 
-虚拟最新开发输入：[MAC-V2 复杂视觉与多臂并发](handoff/robot-workcells/mac-v2.md) · [V2 Agent 指令](handoff/robot-workcells/agent-start-v2.md)（待实现）。
+虚拟路线见 [MAC-V2 启动与验证](handoff/robot-workcells/mac-v2-run.md)。保留[原始验收要求](handoff/robot-workcells/mac-v2.md)和 [V2 Agent 指令](handoff/robot-workcells/agent-start-v2.md)。
 
 先按当前任务选目录，不按文档数量判断优先级。以下为 2026-12-10 整理后的入口；历史文件仍保持原路径。
 
@@ -8,6 +8,7 @@
 | --- | --- |
 | [handoff/robot-workcells/](handoff/robot-workcells/README.md) | 当前两条路线：实体自动取放、虚拟三臂协作、交接图及验收 |
 | [MAC-V1 启动与验证](handoff/robot-workcells/mac-v1.md) | 三 Panda 工位、RGB 判面、物理套轴、连续批次与实际验证 |
+| [MAC-V2 启动与验证](handoff/robot-workcells/mac-v2-run.md) | 随机混合件、翻转与侧立恢复、并发调度、物理套轴、验收统计和录像 |
 | [edge-runtime/](edge-runtime/README.md) | 泰山派/RKNN 实时视觉、Web、实拍训练和验证证据 |
 | [handoff/](handoff/README.md) | 历史仿真成果、环境、权重清单、冻结证据、复现方法 |
 | [handoff/coarse-pose-mvp/](handoff/coarse-pose-mvp/README.md) | 独立粗姿态转向 MVP，RGB 闭环证据 |

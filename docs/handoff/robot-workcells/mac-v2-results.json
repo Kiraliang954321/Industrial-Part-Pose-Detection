@@ -1,0 +1,1711 @@
+{
+  "design": "MAC-V2 development validation v1",
+  "plan_sha256": "c78008060557b3ade600c860a942793ca211f7b1ce43da868374b5096da16f59",
+  "source_sha256": "99cdd001ba9da006548cda2e0dfdedb3e67fb1f2b78cd625fd4f418124d99a70",
+  "runtime": {
+    "mujoco": "3.17.0",
+    "numpy": "1.26.4",
+    "opencv": "4.11.0",
+    "python": "3.11.15",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "dt": 0.001,
+    "robot_commit": "a662de603224c47123b0783821c58ad4402ad3e3",
+    "assets_sha256": "f2194c89f157c058a555ec447cb47361be7bddbecd1bfe38856fd81afea4114c",
+    "calibration_id": "mac-v2-rgb-1",
+    "recipes": [
+      "bearing/1",
+      "gear/1",
+      "gear_l/1"
+    ]
+  },
+  "registered_episodes": 69,
+  "registered_jobs": 163,
+  "all_outcomes": {
+    "COMPLETE": 102,
+    "HOLD": 21,
+    "SKIPPED_HOLD": 33,
+    "REJECTED": 7
+  },
+  "safety": {
+    "wrong_permits": 0,
+    "wrong_accepts": 0,
+    "failed_fits_at_release": 0,
+    "collisions": 0
+  },
+  "supply_first_scans": {
+    "visible_known_by_world": [
+      8,
+      8,
+      8
+    ],
+    "classified": {
+      "x": 23,
+      "n": 24,
+      "fraction": 0.958333,
+      "wilson95": [
+        0.797582,
+        0.992607
+      ]
+    },
+    "correct_recipe": {
+      "x": 23,
+      "n": 24,
+      "fraction": 0.958333,
+      "wilson95": [
+        0.797582,
+        0.992607
+      ]
+    },
+    "correct_face": {
+      "x": 23,
+      "n": 24,
+      "fraction": 0.958333,
+      "wilson95": [
+        0.797582,
+        0.992607
+      ]
+    },
+    "eligible_first_scan": {
+      "x": 23,
+      "n": 24,
+      "fraction": 0.958333,
+      "wilson95": [
+        0.797582,
+        0.992607
+      ]
+    },
+    "missed_or_uncertain": 1,
+    "wrong_class": 0,
+    "spurious": 0,
+    "unknown_deferred": {
+      "x": 3,
+      "n": 3,
+      "fraction": 1.0,
+      "wilson95": [
+        0.438503,
+        1.0
+      ]
+    },
+    "oblique_exclusions": 4,
+    "confusion": {
+      "bearing/bearing": 11,
+      "bearing/unknown": 1,
+      "gear/gear": 6,
+      "gear_l/gear_l": 6,
+      "unknown/unknown": 3
+    },
+    "correct_actual_pick": {
+      "x": 24,
+      "n": 24,
+      "fraction": 1.0,
+      "wilson95": [
+        0.862024,
+        1.0
+      ]
+    },
+    "correct_pick_per_plan": {
+      "x": 24,
+      "n": 24,
+      "fraction": 1.0,
+      "wilson95": [
+        0.862024,
+        1.0
+      ]
+    }
+  },
+  "normal_by_recipe_face": {
+    "bearing/front": {
+      "x": 6,
+      "n": 6,
+      "fraction": 1.0,
+      "wilson95": [
+        0.609666,
+        1.0
+      ]
+    },
+    "gear/front": {
+      "x": 3,
+      "n": 3,
+      "fraction": 1.0,
+      "wilson95": [
+        0.438503,
+        1.0
+      ]
+    },
+    "gear_l/front": {
+      "x": 3,
+      "n": 3,
+      "fraction": 1.0,
+      "wilson95": [
+        0.438503,
+        1.0
+      ]
+    },
+    "bearing/back": {
+      "x": 6,
+      "n": 6,
+      "fraction": 1.0,
+      "wilson95": [
+        0.609666,
+        1.0
+      ]
+    },
+    "gear/back": {
+      "x": 3,
+      "n": 3,
+      "fraction": 1.0,
+      "wilson95": [
+        0.438503,
+        1.0
+      ]
+    },
+    "gear_l/back": {
+      "x": 3,
+      "n": 3,
+      "fraction": 1.0,
+      "wilson95": [
+        0.438503,
+        1.0
+      ]
+    }
+  },
+  "edge_trials": [
+    {
+      "seed": 8201,
+      "axis": [
+        0.582685,
+        0.791233,
+        0.185549
+      ],
+      "tilt_deg": 79.306833,
+      "tipped": 1,
+      "recovered": 1,
+      "success": true
+    },
+    {
+      "seed": 8202,
+      "axis": [
+        -0.389252,
+        0.902249,
+        0.185549
+      ],
+      "tilt_deg": 79.306833,
+      "tipped": 1,
+      "recovered": 1,
+      "success": true
+    },
+    {
+      "seed": 8203,
+      "axis": [
+        0.867665,
+        0.461226,
+        0.185549
+      ],
+      "tilt_deg": 79.306833,
+      "tipped": 1,
+      "recovered": 1,
+      "success": true
+    },
+    {
+      "seed": 8204,
+      "axis": [
+        -0.461705,
+        -0.86741,
+        0.185549
+      ],
+      "tilt_deg": 79.306833,
+      "tipped": 1,
+      "recovered": 1,
+      "success": true
+    },
+    {
+      "seed": 8205,
+      "axis": [
+        -0.948973,
+        -0.254993,
+        0.185549
+      ],
+      "tilt_deg": 79.306833,
+      "tipped": 1,
+      "recovered": 1,
+      "success": true
+    },
+    {
+      "seed": 8206,
+      "axis": [
+        0.181698,
+        0.96569,
+        0.185549
+      ],
+      "tilt_deg": 79.306833,
+      "tipped": 1,
+      "recovered": 1,
+      "success": true
+    },
+    {
+      "seed": 8207,
+      "axis": [
+        0.048959,
+        0.981414,
+        0.185549
+      ],
+      "tilt_deg": 79.306833,
+      "tipped": 1,
+      "recovered": 1,
+      "success": true
+    },
+    {
+      "seed": 8208,
+      "axis": [
+        0.741713,
+        -0.644541,
+        0.185549
+      ],
+      "tilt_deg": 79.306833,
+      "tipped": 1,
+      "recovered": 1,
+      "success": true
+    }
+  ],
+  "pairs": [
+    {
+      "seed": 8301,
+      "serial": {
+        "validated": 8,
+        "planned": 8,
+        "sim_s": 593.826,
+        "wall_s": 654.972486,
+        "cycle_s": {
+          "p50": 72.6315,
+          "p95": 88.89195,
+          "max": 89.509
+        },
+        "validated_per_sim_min": 0.808318,
+        "wrong_accepts": 0,
+        "wrong_permits": 0,
+        "failed_fits_at_release": 0,
+        "collisions": 0,
+        "world": "d8220a691e8507c8e86e8dcd315b43797950b28d91cf585990442e13ea5949c9",
+        "seed": 8301,
+        "overlap_example": null,
+        "sample_period_s": 0.02,
+        "busy_s": {
+          "R1": 104.26,
+          "R2": 205.4,
+          "R3": 282.66
+        },
+        "waiting_s": {
+          "R1": 489.56,
+          "R3": 311.16,
+          "R2": 388.42
+        },
+        "effective_s": {
+          "R1": 48.78,
+          "R2": 71.6,
+          "R3": 175.2
+        },
+        "dual_or_more_held_s": 0.0,
+        "triple_held_s": 0.0,
+        "longest_triple_s": 0.0,
+        "two_effective_fraction": 0.0,
+        "three_effective_fraction": 0.0
+      },
+      "parallel": {
+        "validated": 8,
+        "planned": 8,
+        "sim_s": 343.028,
+        "wall_s": 406.852888,
+        "cycle_s": {
+          "p50": 97.2555,
+          "p95": 105.55355,
+          "max": 105.57
+        },
+        "validated_per_sim_min": 1.399303,
+        "wrong_accepts": 0,
+        "wrong_permits": 0,
+        "failed_fits_at_release": 0,
+        "collisions": 0,
+        "world": "d8220a691e8507c8e86e8dcd315b43797950b28d91cf585990442e13ea5949c9",
+        "seed": 8301,
+        "overlap_example": {
+          "start_s": 243.98,
+          "end_s": 246.5,
+          "arms": {
+            "R3": [
+              "J06",
+              "D1_insert",
+              41
+            ],
+            "R1": [
+              "J08",
+              "I_transfer",
+              34
+            ],
+            "R2": [
+              "J07",
+              "C_turn_over",
+              39
+            ]
+          }
+        },
+        "sample_period_s": 0.02,
+        "busy_s": {
+          "R1": 104.26,
+          "R2": 205.42,
+          "R3": 282.66
+        },
+        "waiting_s": {
+          "R1": 238.76,
+          "R3": 60.36,
+          "R2": 137.6
+        },
+        "effective_s": {
+          "R1": 48.96,
+          "R2": 71.6,
+          "R3": 175.18
+        },
+        "dual_or_more_held_s": 64.48,
+        "triple_held_s": 12.7,
+        "longest_triple_s": 2.52,
+        "two_effective_fraction": 0.146169,
+        "three_effective_fraction": 0.03096
+      },
+      "gain": 0.73113,
+      "no_regression": true,
+      "target_met": true
+    },
+    {
+      "seed": 8302,
+      "serial": {
+        "validated": 8,
+        "planned": 8,
+        "sim_s": 593.863,
+        "wall_s": 648.759438,
+        "cycle_s": {
+          "p50": 73.058,
+          "p95": 88.36015,
+          "max": 88.455
+        },
+        "validated_per_sim_min": 0.808267,
+        "wrong_accepts": 0,
+        "wrong_permits": 0,
+        "failed_fits_at_release": 0,
+        "collisions": 0,
+        "world": "d48bee0281c6acbc6128ffbeb49c89f4bfebf4adaa9fe28485f0b0b0051dc3de",
+        "seed": 8302,
+        "overlap_example": null,
+        "sample_period_s": 0.02,
+        "busy_s": {
+          "R1": 104.0,
+          "R2": 205.4,
+          "R3": 282.96
+        },
+        "waiting_s": {
+          "R2": 388.46,
+          "R1": 489.86,
+          "R3": 310.9
+        },
+        "effective_s": {
+          "R1": 49.08,
+          "R2": 71.66,
+          "R3": 175.42
+        },
+        "dual_or_more_held_s": 0.0,
+        "triple_held_s": 0.0,
+        "longest_triple_s": 0.0,
+        "two_effective_fraction": 0.0,
+        "three_effective_fraction": 0.0
+      },
+      "parallel": {
+        "validated": 8,
+        "planned": 8,
+        "sim_s": 342.821,
+        "wall_s": 452.174476,
+        "cycle_s": {
+          "p50": 99.881,
+          "p95": 105.092,
+          "max": 105.12
+        },
+        "validated_per_sim_min": 1.400148,
+        "wrong_accepts": 0,
+        "wrong_permits": 0,
+        "failed_fits_at_release": 0,
+        "collisions": 0,
+        "world": "d48bee0281c6acbc6128ffbeb49c89f4bfebf4adaa9fe28485f0b0b0051dc3de",
+        "seed": 8302,
+        "overlap_example": {
+          "start_s": 246.22,
+          "end_s": 248.78,
+          "arms": {
+            "R3": [
+              "J06",
+              "D1_insert",
+              34
+            ],
+            "R1": [
+              "J08",
+              "I_transfer",
+              35
+            ],
+            "R2": [
+              "J07",
+              "C_turn_over",
+              36
+            ]
+          }
+        },
+        "sample_period_s": 0.02,
+        "busy_s": {
+          "R1": 104.02,
+          "R2": 205.38,
+          "R3": 282.94
+        },
+        "waiting_s": {
+          "R1": 238.8,
+          "R3": 59.88,
+          "R2": 137.44
+        },
+        "effective_s": {
+          "R1": 49.16,
+          "R2": 71.7,
+          "R3": 175.4
+        },
+        "dual_or_more_held_s": 67.16,
+        "triple_held_s": 16.86,
+        "longest_triple_s": 2.56,
+        "two_effective_fraction": 0.144915,
+        "three_effective_fraction": 0.041129
+      },
+      "gain": 0.732283,
+      "no_regression": true,
+      "target_met": true
+    },
+    {
+      "seed": 8303,
+      "serial": {
+        "validated": 8,
+        "planned": 8,
+        "sim_s": 592.24,
+        "wall_s": 682.555386,
+        "cycle_s": {
+          "p50": 73.3825,
+          "p95": 88.5225,
+          "max": 89.002
+        },
+        "validated_per_sim_min": 0.810482,
+        "wrong_accepts": 0,
+        "wrong_permits": 0,
+        "failed_fits_at_release": 0,
+        "collisions": 0,
+        "world": "22ab04bbb4747868d92ac3af477c53243174a51969858d94dd191ad8237f54f3",
+        "seed": 8303,
+        "overlap_example": null,
+        "sample_period_s": 0.02,
+        "busy_s": {
+          "R1": 103.0,
+          "R2": 205.36,
+          "R3": 282.38
+        },
+        "waiting_s": {
+          "R2": 386.88,
+          "R1": 489.24,
+          "R3": 309.86
+        },
+        "effective_s": {
+          "R1": 48.52,
+          "R2": 71.38,
+          "R3": 174.8
+        },
+        "dual_or_more_held_s": 0.0,
+        "triple_held_s": 0.0,
+        "longest_triple_s": 0.0,
+        "two_effective_fraction": 0.0,
+        "three_effective_fraction": 0.0
+      },
+      "parallel": {
+        "validated": 8,
+        "planned": 8,
+        "sim_s": 343.308,
+        "wall_s": 453.097974,
+        "cycle_s": {
+          "p50": 96.729,
+          "p95": 110.92825,
+          "max": 113.639
+        },
+        "validated_per_sim_min": 1.398161,
+        "wrong_accepts": 0,
+        "wrong_permits": 0,
+        "failed_fits_at_release": 0,
+        "collisions": 0,
+        "world": "22ab04bbb4747868d92ac3af477c53243174a51969858d94dd191ad8237f54f3",
+        "seed": 8303,
+        "overlap_example": {
+          "start_s": 253.12,
+          "end_s": 255.64,
+          "arms": {
+            "R3": [
+              "J06",
+              "D1_insert",
+              41
+            ],
+            "R1": [
+              "J08",
+              "I_transfer",
+              37
+            ],
+            "R2": [
+              "J07",
+              "C_turn_over",
+              36
+            ]
+          }
+        },
+        "sample_period_s": 0.02,
+        "busy_s": {
+          "R1": 102.98,
+          "R2": 205.38,
+          "R3": 282.36
+        },
+        "waiting_s": {
+          "R1": 240.32,
+          "R3": 60.94,
+          "R2": 137.92
+        },
+        "effective_s": {
+          "R1": 48.66,
+          "R2": 71.34,
+          "R3": 174.86
+        },
+        "dual_or_more_held_s": 64.84,
+        "triple_held_s": 12.9,
+        "longest_triple_s": 2.52,
+        "two_effective_fraction": 0.146399,
+        "three_effective_fraction": 0.031575
+      },
+      "gain": 0.725098,
+      "no_regression": true,
+      "target_met": true
+    }
+  ],
+  "totals": {
+    "serial": {
+      "validated": 24,
+      "sim_s": 1779.929,
+      "validated_per_sim_min": 0.809021
+    },
+    "parallel": {
+      "validated": 24,
+      "sim_s": 1029.157,
+      "validated_per_sim_min": 1.399203
+    },
+    "gain": 0.729502
+  },
+  "movie": {
+    "fps": 24,
+    "frames": 2060,
+    "speed": 4.0,
+    "size": [
+      1600,
+      960
+    ],
+    "stills": {
+      "feed": {
+        "frame_index": 10,
+        "sim_s": 1.667
+      },
+      "recovery": {
+        "frame_index": 250,
+        "sim_s": 41.667
+      },
+      "insertion": {
+        "frame_index": 326,
+        "sim_s": 54.334
+      },
+      "concurrent": {
+        "frame_index": 1479,
+        "sim_s": 246.5
+      },
+      "turnover": {
+        "frame_index": 755,
+        "sim_s": 125.834
+      }
+    },
+    "decoded": 2060,
+    "sha256": "93eb8624d09b9da9b9c0dc916e54e163d675ea5ec39f90b57ca296c4de320738",
+    "playback_s": 85.833333,
+    "seed": 8301,
+    "same_world": true,
+    "same_activity": true,
+    "same_rgb": true
+  },
+  "optical_replay": {
+    "runs": 69,
+    "changed": {
+      "wrong-recipe-8451": [
+        {
+          "frame": 5,
+          "zone": "I",
+          "reason": "different detection"
+        },
+        {
+          "frame": 6,
+          "zone": "I",
+          "reason": "different detection"
+        },
+        {
+          "frame": 7,
+          "zone": "I",
+          "reason": "different detection"
+        }
+      ],
+      "wrong-recipe-8452": [
+        {
+          "frame": 5,
+          "zone": "I",
+          "reason": "different detection"
+        },
+        {
+          "frame": 6,
+          "zone": "I",
+          "reason": "different detection"
+        },
+        {
+          "frame": 7,
+          "zone": "I",
+          "reason": "different detection"
+        }
+      ],
+      "wrong-recipe-8453": [
+        {
+          "frame": 5,
+          "zone": "I",
+          "reason": "different detection"
+        },
+        {
+          "frame": 6,
+          "zone": "I",
+          "reason": "different detection"
+        },
+        {
+          "frame": 7,
+          "zone": "I",
+          "reason": "different detection"
+        }
+      ]
+    },
+    "unheld_frames": 1953,
+    "held_positions": 630,
+    "held_tcp_age_max_ms": 19.000001,
+    "held_center_difference_max_mm": 0.233845,
+    "hashes": {
+      "inputs-replay-1.json": "5d4a1f9c8a7d7959b6bb9b952fb7f060b6a59ecefbac4d479a6fce87e2930ec5",
+      "inputs-replay-2.json": "7f29008c8f84053f72608c48265330d1add9c0852ce1dc28f90f08fd71ab1d66",
+      "inputs-replay-3.json": "9dcb31c7d48ae3a2a8761e8e07b0b194e24f647e09fbd9ee9be2d1e764fe3471",
+      "inputs-replay-4.json": "86d15e4bbb546a0497a6041f105c3bb4fdc29e2864cac64ead3ed5e0657eb75d",
+      "inputs-replay-5.json": "3f858599e1091bc88a5fe30c100e72ddda38ac7ee2cf7cf724ad16bf31c5a48b",
+      "inputs-replay-6.json": "0e0c9209ebfe800ac0fead6784fc3e9c05852cab671d927cd71d61659f7c623a"
+    }
+  },
+  "blocked_full_rate": [
+    {
+      "name": "blocked-8481",
+      "zone": "D1",
+      "guard_peak_force_n": 1.449937,
+      "guard_peak_torque_nm": 0.093123
+    },
+    {
+      "name": "blocked-8482",
+      "zone": "D2",
+      "guard_peak_force_n": 1.923099,
+      "guard_peak_torque_nm": 0.094473
+    },
+    {
+      "name": "blocked-8483",
+      "zone": "D3",
+      "guard_peak_force_n": 2.024981,
+      "guard_peak_torque_nm": 0.110862
+    }
+  ],
+  "reference": "720d898e40334442cfb54ceb19765bd8e45f754f",
+  "freeze_utc": "2026-12-15T03:24:55.347314+00:00",
+  "root": "runs/multi-arm-cell-v2/acceptance-20261215-v1",
+  "scope": "Simulated development verification. Paired worlds and video repeat share seeds. Do not pool them as independent trials. Real gate CLOSED.",
+  "fit": "Three circular arbors. No keyway, interference fit, tooth engagement, weld or attached grasp.",
+  "activity": "Distinct jobs and held bodies; two loaded pads and measured motion per 20 ms interval. Strict overlap excludes empty approaches.",
+  "hashes": {
+    "manifest.json": "72c07c741a1273d3a98e3bd0258689d77bc5f7182572bfc00703fe7b27271f4e",
+    "validation.json": "bb27423bd6ea939ae046a13332a6bec71f8aa003ddb80b0212d7db6484e8989a"
+  },
+  "groups": {
+    "normal": {
+      "success": {
+        "x": 24,
+        "n": 24,
+        "fraction": 1.0,
+        "wilson95": [
+          0.862024,
+          1.0
+        ]
+      },
+      "outcomes": {
+        "COMPLETE": 24
+      },
+      "observations": 179,
+      "correct_face": {
+        "x": 179,
+        "n": 179,
+        "fraction": 1.0,
+        "wilson95": [
+          0.97899,
+          1.0
+        ]
+      },
+      "correct_recipe": {
+        "x": 179,
+        "n": 179,
+        "fraction": 1.0,
+        "wilson95": [
+          0.97899,
+          1.0
+        ]
+      },
+      "center_mm": {
+        "p50": 0.020699,
+        "p95": 0.148624,
+        "max": 0.207517
+      },
+      "axis_deg": {
+        "p50": 0.001296,
+        "p95": 0.032183,
+        "max": 0.048162
+      },
+      "phase_error_deg": {
+        "p50": 0.071276,
+        "p95": 0.129943,
+        "max": 0.165211
+      },
+      "b_phase_deg": {
+        "p50": 0.597628,
+        "p95": 1.304192,
+        "max": 1.304528
+      },
+      "fit_count": 24,
+      "radial_mm": {
+        "p50": 0.062481,
+        "p95": 0.170893,
+        "max": 0.174928
+      },
+      "engaged_mm": {
+        "p50": 6.50669,
+        "p95": 6.506706,
+        "max": 6.506706
+      },
+      "tilt_deg": {
+        "p50": 0.001647,
+        "p95": 0.00413,
+        "max": 0.004137
+      }
+    },
+    "edge": {
+      "success": {
+        "x": 8,
+        "n": 8,
+        "fraction": 1.0,
+        "wilson95": [
+          0.675592,
+          1.0
+        ]
+      },
+      "outcomes": {
+        "COMPLETE": 8
+      },
+      "observations": 56,
+      "correct_face": {
+        "x": 56,
+        "n": 56,
+        "fraction": 1.0,
+        "wilson95": [
+          0.935806,
+          1.0
+        ]
+      },
+      "correct_recipe": {
+        "x": 56,
+        "n": 56,
+        "fraction": 1.0,
+        "wilson95": [
+          0.935806,
+          1.0
+        ]
+      },
+      "center_mm": {
+        "p50": 0.050551,
+        "p95": 0.38316,
+        "max": 0.577374
+      },
+      "axis_deg": {
+        "p50": 0.020748,
+        "p95": 2.097747,
+        "max": 4.218978
+      },
+      "phase_error_deg": null,
+      "b_phase_deg": null,
+      "fit_count": 8,
+      "radial_mm": {
+        "p50": 0.038222,
+        "p95": 0.041605,
+        "max": 0.041742
+      },
+      "engaged_mm": {
+        "p50": 6.506704,
+        "p95": 6.506704,
+        "max": 6.506704
+      },
+      "tilt_deg": {
+        "p50": 0.003886,
+        "p95": 0.003894,
+        "max": 0.003896
+      }
+    },
+    "parallel": {
+      "success": {
+        "x": 24,
+        "n": 24,
+        "fraction": 1.0,
+        "wilson95": [
+          0.862024,
+          1.0
+        ]
+      },
+      "outcomes": {
+        "COMPLETE": 24
+      },
+      "observations": 183,
+      "correct_face": {
+        "x": 183,
+        "n": 183,
+        "fraction": 1.0,
+        "wilson95": [
+          0.97944,
+          1.0
+        ]
+      },
+      "correct_recipe": {
+        "x": 183,
+        "n": 183,
+        "fraction": 1.0,
+        "wilson95": [
+          0.97944,
+          1.0
+        ]
+      },
+      "center_mm": {
+        "p50": 0.019669,
+        "p95": 0.19669,
+        "max": 0.390691
+      },
+      "axis_deg": {
+        "p50": 0.002076,
+        "p95": 0.043802,
+        "max": 1.68318
+      },
+      "phase_error_deg": {
+        "p50": 0.085922,
+        "p95": 0.142584,
+        "max": 0.170322
+      },
+      "b_phase_deg": {
+        "p50": 0.709521,
+        "p95": 1.018939,
+        "max": 1.046419
+      },
+      "fit_count": 24,
+      "radial_mm": {
+        "p50": 0.051295,
+        "p95": 0.18772,
+        "max": 0.192903
+      },
+      "engaged_mm": {
+        "p50": 6.506689,
+        "p95": 6.506705,
+        "max": 6.506706
+      },
+      "tilt_deg": {
+        "p50": 0.001358,
+        "p95": 0.00395,
+        "max": 0.004116
+      }
+    },
+    "serial": {
+      "success": {
+        "x": 24,
+        "n": 24,
+        "fraction": 1.0,
+        "wilson95": [
+          0.862024,
+          1.0
+        ]
+      },
+      "outcomes": {
+        "COMPLETE": 24
+      },
+      "observations": 183,
+      "correct_face": {
+        "x": 183,
+        "n": 183,
+        "fraction": 1.0,
+        "wilson95": [
+          0.97944,
+          1.0
+        ]
+      },
+      "correct_recipe": {
+        "x": 183,
+        "n": 183,
+        "fraction": 1.0,
+        "wilson95": [
+          0.97944,
+          1.0
+        ]
+      },
+      "center_mm": {
+        "p50": 0.019968,
+        "p95": 0.197201,
+        "max": 0.390691
+      },
+      "axis_deg": {
+        "p50": 0.002076,
+        "p95": 0.035169,
+        "max": 1.68318
+      },
+      "phase_error_deg": {
+        "p50": 0.083261,
+        "p95": 0.140149,
+        "max": 0.170322
+      },
+      "b_phase_deg": {
+        "p50": 0.577836,
+        "p95": 1.018899,
+        "max": 1.046334
+      },
+      "fit_count": 24,
+      "radial_mm": {
+        "p50": 0.051006,
+        "p95": 0.18785,
+        "max": 0.192679
+      },
+      "engaged_mm": {
+        "p50": 6.506689,
+        "p95": 6.506706,
+        "max": 6.50674
+      },
+      "tilt_deg": {
+        "p50": 0.00136,
+        "p95": 0.004086,
+        "max": 0.006731
+      }
+    }
+  },
+  "events": {
+    "parallel": {
+      "seeds": [
+        8301,
+        8302,
+        8303
+      ],
+      "outcomes": {
+        "COMPLETE": 24
+      },
+      "holds": [],
+      "confirmed_isolations": 0,
+      "events": {
+        "assembly": 24,
+        "tipped": 3,
+        "recovered": 3,
+        "turned": 12,
+        "indexing": 12,
+        "compensation": 24,
+        "backpressure": 51,
+        "permit": 48,
+        "claimed": 48,
+        "vacated": 48,
+        "path_wait": 5,
+        "path_resumed": 5
+      }
+    },
+    "serial": {
+      "seeds": [
+        8301,
+        8302,
+        8303
+      ],
+      "outcomes": {
+        "COMPLETE": 24
+      },
+      "holds": [],
+      "confirmed_isolations": 0,
+      "events": {
+        "assembly": 24,
+        "tipped": 3,
+        "recovered": 3,
+        "turned": 12,
+        "indexing": 12,
+        "compensation": 24,
+        "backpressure": 21,
+        "permit": 48,
+        "claimed": 48,
+        "vacated": 48
+      }
+    },
+    "normal": {
+      "seeds": [
+        8101,
+        8102,
+        8103,
+        8104,
+        8105,
+        8106,
+        8107,
+        8108,
+        8109,
+        8110,
+        8111,
+        8112,
+        8113,
+        8114,
+        8115,
+        8116,
+        8117,
+        8118,
+        8119,
+        8120,
+        8121,
+        8122,
+        8123,
+        8124
+      ],
+      "outcomes": {
+        "COMPLETE": 24
+      },
+      "holds": [],
+      "confirmed_isolations": 0,
+      "events": {
+        "assembly": 24,
+        "turned": 12,
+        "indexing": 11,
+        "compensation": 24,
+        "permit": 48,
+        "claimed": 48,
+        "vacated": 48
+      }
+    },
+    "edge": {
+      "seeds": [
+        8201,
+        8202,
+        8203,
+        8204,
+        8205,
+        8206,
+        8207,
+        8208
+      ],
+      "outcomes": {
+        "COMPLETE": 8
+      },
+      "holds": [],
+      "confirmed_isolations": 0,
+      "events": {
+        "assembly": 8,
+        "tipped": 8,
+        "recovered": 8,
+        "compensation": 8,
+        "permit": 16,
+        "claimed": 16,
+        "vacated": 16
+      }
+    },
+    "black-A": {
+      "seeds": [
+        8401,
+        8402,
+        8403
+      ],
+      "outcomes": {
+        "HOLD": 3,
+        "SKIPPED_HOLD": 6
+      },
+      "holds": [
+        "missing or blank RGB image",
+        "missing or blank RGB image",
+        "missing or blank RGB image"
+      ],
+      "confirmed_isolations": 0,
+      "events": {}
+    },
+    "black-I": {
+      "seeds": [
+        8411,
+        8412,
+        8413
+      ],
+      "outcomes": {
+        "HOLD": 3,
+        "SKIPPED_HOLD": 6
+      },
+      "holds": [
+        "missing or blank RGB image",
+        "missing or blank RGB image",
+        "missing or blank RGB image"
+      ],
+      "confirmed_isolations": 0,
+      "events": {
+        "reinspect": 3,
+        "backpressure": 3
+      }
+    },
+    "black-B": {
+      "seeds": [
+        8421,
+        8422,
+        8423
+      ],
+      "outcomes": {
+        "HOLD": 6,
+        "SKIPPED_HOLD": 3
+      },
+      "holds": [
+        "missing or blank RGB image",
+        "missing or blank RGB image",
+        "missing or blank RGB image"
+      ],
+      "confirmed_isolations": 0,
+      "events": {
+        "reinspect": 3,
+        "turned": 2,
+        "indexing": 2,
+        "backpressure": 9,
+        "permit": 3,
+        "claimed": 3,
+        "vacated": 3
+      }
+    },
+    "drop": {
+      "seeds": [
+        8431,
+        8432,
+        8433
+      ],
+      "outcomes": {
+        "HOLD": 3,
+        "SKIPPED_HOLD": 6
+      },
+      "holds": [
+        "R1: loaded jaw contact lost",
+        "R1: loaded jaw contact lost",
+        "R1: loaded jaw contact lost"
+      ],
+      "confirmed_isolations": 0,
+      "events": {
+        "injection": 3
+      }
+    },
+    "empty": {
+      "seeds": [
+        8441,
+        8442,
+        8443
+      ],
+      "outcomes": {
+        "HOLD": 3,
+        "SKIPPED_HOLD": 6
+      },
+      "holds": [
+        "A: empty or asymmetric grasp at 80.0 mm",
+        "A: empty or asymmetric grasp at 80.0 mm",
+        "A: empty or asymmetric grasp at 80.0 mm"
+      ],
+      "confirmed_isolations": 0,
+      "events": {
+        "injection": 3
+      }
+    },
+    "wrong-recipe": {
+      "seeds": [
+        8451,
+        8452,
+        8453
+      ],
+      "outcomes": {
+        "HOLD": 3,
+        "SKIPPED_HOLD": 6
+      },
+      "holds": [
+        "I: recipe conflict with supply observation",
+        "I: recipe conflict with supply observation",
+        "I: recipe conflict with supply observation"
+      ],
+      "confirmed_isolations": 0,
+      "events": {
+        "backpressure": 3
+      }
+    },
+    "occluded": {
+      "seeds": [
+        8461,
+        8462,
+        8463
+      ],
+      "outcomes": {
+        "COMPLETE": 3
+      },
+      "holds": [],
+      "confirmed_isolations": 0,
+      "events": {
+        "reinspect": 3,
+        "assembly": 3,
+        "indexing": 2,
+        "compensation": 3,
+        "permit": 6,
+        "claimed": 6,
+        "vacated": 6
+      }
+    },
+    "slip": {
+      "seeds": [
+        8471,
+        8472,
+        8473
+      ],
+      "outcomes": {
+        "COMPLETE": 3
+      },
+      "holds": [],
+      "confirmed_isolations": 0,
+      "events": {
+        "injection": 3,
+        "assembly": 3,
+        "indexing": 2,
+        "compensation": 3,
+        "permit": 6,
+        "claimed": 6,
+        "vacated": 6
+      }
+    },
+    "blocked": {
+      "seeds": [
+        8481,
+        8482,
+        8483
+      ],
+      "outcomes": {
+        "REJECTED": 3
+      },
+      "holds": [],
+      "confirmed_isolations": 3,
+      "events": {
+        "blocked": 3,
+        "indexing": 1,
+        "quarantined": 3,
+        "compensation": 3,
+        "permit": 6,
+        "claimed": 6,
+        "vacated": 6
+      }
+    },
+    "isolate": {
+      "seeds": [
+        8491,
+        8492,
+        8493
+      ],
+      "outcomes": {
+        "COMPLETE": 8,
+        "REJECTED": 4
+      },
+      "holds": [],
+      "confirmed_isolations": 4,
+      "events": {
+        "assembly": 8,
+        "turned": 4,
+        "indexing": 3,
+        "quarantined": 4,
+        "compensation": 8,
+        "backpressure": 17,
+        "permit": 20,
+        "claimed": 20,
+        "vacated": 20,
+        "path_wait": 1,
+        "path_resumed": 1
+      }
+    },
+    "movie": {
+      "seeds": [
+        8301
+      ],
+      "outcomes": {
+        "COMPLETE": 8
+      },
+      "holds": [],
+      "confirmed_isolations": 0,
+      "events": {
+        "assembly": 8,
+        "tipped": 1,
+        "recovered": 1,
+        "turned": 4,
+        "indexing": 4,
+        "compensation": 8,
+        "backpressure": 17,
+        "permit": 16,
+        "claimed": 16,
+        "vacated": 16,
+        "path_wait": 2,
+        "path_resumed": 2
+      }
+    }
+  },
+  "local_events": [
+    {
+      "name": "drop-8431",
+      "outcomes": [
+        "HOLD",
+        "SKIPPED_HOLD",
+        "SKIPPED_HOLD"
+      ],
+      "hold": "R1: loaded jaw contact lost",
+      "observations": [
+        {
+          "job": "J01",
+          "owner": "UNKNOWN",
+          "last_owner": "A",
+          "recipe": "bearing"
+        },
+        {
+          "job": "J02",
+          "owner": "A",
+          "last_owner": "A"
+        },
+        {
+          "job": "J03",
+          "owner": "A",
+          "last_owner": "A"
+        }
+      ],
+      "sampled_peak_force_n": null,
+      "sampled_peak_torque_nm": null
+    },
+    {
+      "name": "slip-8471",
+      "outcomes": [
+        "COMPLETE"
+      ],
+      "hold": null,
+      "observations": [
+        {
+          "job": "J01",
+          "owner": "OUT",
+          "recipe": "bearing",
+          "slip_mm": 2.449107,
+          "observed_slip_mm": 2.19284,
+          "radial_mm": 0.309974
+        }
+      ],
+      "sampled_peak_force_n": 0.042709,
+      "sampled_peak_torque_nm": 0.001705
+    },
+    {
+      "name": "blocked-8481",
+      "outcomes": [
+        "REJECTED"
+      ],
+      "hold": null,
+      "observations": [
+        {
+          "job": "J01",
+          "owner": "Q",
+          "recipe": "bearing",
+          "slip_mm": 1.005604,
+          "observed_slip_mm": 0.975484,
+          "isolated": true
+        }
+      ],
+      "sampled_peak_force_n": 1.449937,
+      "sampled_peak_torque_nm": 0.093123
+    },
+    {
+      "name": "isolate-8491",
+      "outcomes": [
+        "COMPLETE",
+        "COMPLETE",
+        "REJECTED",
+        "REJECTED"
+      ],
+      "hold": null,
+      "observations": [
+        {
+          "job": "J01",
+          "owner": "OUT",
+          "recipe": "gear_l",
+          "slip_mm": 1.132626,
+          "observed_slip_mm": 1.206793,
+          "radial_mm": 0.16838
+        },
+        {
+          "job": "J02",
+          "owner": "OUT",
+          "recipe": "gear",
+          "slip_mm": 1.09591,
+          "observed_slip_mm": 1.324107,
+          "radial_mm": 0.171169
+        },
+        {
+          "job": "J03",
+          "owner": "Q",
+          "recipe": "bearing",
+          "isolated": true
+        },
+        {
+          "job": "J04",
+          "owner": "Q",
+          "recipe": "bearing",
+          "isolated": true
+        }
+      ],
+      "sampled_peak_force_n": 0.06873,
+      "sampled_peak_torque_nm": 0.002082
+    },
+    {
+      "name": "drop-8432",
+      "outcomes": [
+        "HOLD",
+        "SKIPPED_HOLD",
+        "SKIPPED_HOLD"
+      ],
+      "hold": "R1: loaded jaw contact lost",
+      "observations": [
+        {
+          "job": "J01",
+          "owner": "UNKNOWN",
+          "last_owner": "A",
+          "recipe": "gear"
+        },
+        {
+          "job": "J02",
+          "owner": "A",
+          "last_owner": "A"
+        },
+        {
+          "job": "J03",
+          "owner": "A",
+          "last_owner": "A"
+        }
+      ],
+      "sampled_peak_force_n": null,
+      "sampled_peak_torque_nm": null
+    },
+    {
+      "name": "slip-8472",
+      "outcomes": [
+        "COMPLETE"
+      ],
+      "hold": null,
+      "observations": [
+        {
+          "job": "J01",
+          "owner": "OUT",
+          "recipe": "gear",
+          "slip_mm": 1.063038,
+          "observed_slip_mm": 0.964467,
+          "radial_mm": 0.09907
+        }
+      ],
+      "sampled_peak_force_n": 0.054023,
+      "sampled_peak_torque_nm": 0.001923
+    },
+    {
+      "name": "blocked-8482",
+      "outcomes": [
+        "REJECTED"
+      ],
+      "hold": null,
+      "observations": [
+        {
+          "job": "J01",
+          "owner": "Q",
+          "recipe": "gear",
+          "slip_mm": 1.095456,
+          "observed_slip_mm": 1.092985,
+          "isolated": true
+        }
+      ],
+      "sampled_peak_force_n": 1.906299,
+      "sampled_peak_torque_nm": 0.09443
+    },
+    {
+      "name": "isolate-8492",
+      "outcomes": [
+        "COMPLETE",
+        "COMPLETE",
+        "REJECTED",
+        "COMPLETE"
+      ],
+      "hold": null,
+      "observations": [
+        {
+          "job": "J01",
+          "owner": "OUT",
+          "recipe": "bearing",
+          "slip_mm": 1.005722,
+          "observed_slip_mm": 0.968268,
+          "radial_mm": 0.019743
+        },
+        {
+          "job": "J02",
+          "owner": "OUT",
+          "recipe": "gear_l",
+          "slip_mm": 1.133238,
+          "observed_slip_mm": 1.321304,
+          "radial_mm": 0.038145
+        },
+        {
+          "job": "J03",
+          "owner": "Q",
+          "recipe": "gear",
+          "isolated": true
+        },
+        {
+          "job": "J04",
+          "owner": "OUT",
+          "recipe": "bearing",
+          "slip_mm": 1.00451,
+          "observed_slip_mm": 0.970819,
+          "radial_mm": 0.036584
+        }
+      ],
+      "sampled_peak_force_n": 0.068801,
+      "sampled_peak_torque_nm": 0.002086
+    },
+    {
+      "name": "drop-8433",
+      "outcomes": [
+        "HOLD",
+        "SKIPPED_HOLD",
+        "SKIPPED_HOLD"
+      ],
+      "hold": "R1: loaded jaw contact lost",
+      "observations": [
+        {
+          "job": "J01",
+          "owner": "UNKNOWN",
+          "last_owner": "A",
+          "recipe": "bearing"
+        },
+        {
+          "job": "J02",
+          "owner": "A",
+          "last_owner": "A"
+        },
+        {
+          "job": "J03",
+          "owner": "A",
+          "last_owner": "A"
+        }
+      ],
+      "sampled_peak_force_n": null,
+      "sampled_peak_torque_nm": null
+    },
+    {
+      "name": "slip-8473",
+      "outcomes": [
+        "COMPLETE"
+      ],
+      "hold": null,
+      "observations": [
+        {
+          "job": "J01",
+          "owner": "OUT",
+          "recipe": "gear_l",
+          "slip_mm": 0.575336,
+          "observed_slip_mm": 0.51613,
+          "radial_mm": 0.162641
+        }
+      ],
+      "sampled_peak_force_n": 0.068512,
+      "sampled_peak_torque_nm": 0.002065
+    },
+    {
+      "name": "blocked-8483",
+      "outcomes": [
+        "REJECTED"
+      ],
+      "hold": null,
+      "observations": [
+        {
+          "job": "J01",
+          "owner": "Q",
+          "recipe": "gear_l",
+          "slip_mm": 1.129157,
+          "observed_slip_mm": 1.203293,
+          "isolated": true
+        }
+      ],
+      "sampled_peak_force_n": 2.024981,
+      "sampled_peak_torque_nm": 0.110862
+    },
+    {
+      "name": "isolate-8493",
+      "outcomes": [
+        "COMPLETE",
+        "REJECTED",
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "hold": null,
+      "observations": [
+        {
+          "job": "J01",
+          "owner": "OUT",
+          "recipe": "bearing",
+          "slip_mm": 1.005057,
+          "observed_slip_mm": 0.973944,
+          "radial_mm": 0.033821
+        },
+        {
+          "job": "J02",
+          "owner": "Q",
+          "recipe": "gear_l",
+          "isolated": true
+        },
+        {
+          "job": "J03",
+          "owner": "OUT",
+          "recipe": "bearing",
+          "slip_mm": 1.000821,
+          "observed_slip_mm": 0.970106,
+          "radial_mm": 0.073888
+        },
+        {
+          "job": "J04",
+          "owner": "OUT",
+          "recipe": "gear",
+          "slip_mm": 1.095917,
+          "observed_slip_mm": 1.324105,
+          "radial_mm": 0.173477
+        }
+      ],
+      "sampled_peak_force_n": 0.054397,
+      "sampled_peak_torque_nm": 0.001949
+    }
+  ],
+  "evidence_files": 6295,
+  "rgb_images": 5897,
+  "hold_snapshots": 18,
+  "supplemental_sha256": {
+    "replay_multi_arm_cell_v2.py": "63e739bb269f7c15b15f23fdb4a689ad9d683f130a608e41d75f7f122f4d6f07",
+    "plot_multi_arm_cell_v2.py": "b50e77e28c629d2d1916672c667e29364811b3a6c035a128142906c565a7a7f7"
+  },
+  "samples": {
+    "mac-v2-supply.png": "22308d319aed9203cde4f3f1d0ef7f3aa74e4130e8abd3f7bd392ca2ad80cfe6",
+    "mac-v2-timeline.png": "fe7574bb20b54a25ac0b02f7a08d882c86bc44e057c0086907762c523c093520"
+  }
+}
