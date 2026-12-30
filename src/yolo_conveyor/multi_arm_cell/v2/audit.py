@@ -133,7 +133,8 @@ def audit_run(directory, plan, case):
     summary = read(directory / "summary.json")
     events = [json.loads(line) for line in (directory / "events.jsonl").read_text(encoding="utf-8").splitlines()]
     require(config["source_sha256"] == {n: h for n, h in plan["source_sha256"].items()
-                                         if not n.startswith("scripts/")}, "different source revision")
+                                         if config.get("version") == "MAC-V3" or not n.startswith("scripts/")},
+            "different source revision")
     require(config["seed"] == case["seed"] and config["assets_sha256"] == plan["assets_sha256"],
             "wrong seed or robot model")
     require(len(facts["jobs"]) == summary["planned"] == config["count"]

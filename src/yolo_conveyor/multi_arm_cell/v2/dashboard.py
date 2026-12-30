@@ -56,6 +56,8 @@ def annotate(image, detections, size, selected=None):
 
 
 class Dashboard:
+    title = "MAC-V2"
+
     def __init__(self, native, args):
         self.native = native
         self.args = args
@@ -91,7 +93,7 @@ class Dashboard:
         states = Counter(job.state for job in flow.jobs)
         complete, rejected = states["COMPLETE"], states["REJECTED"]
         rate = 60 * complete / max(flow.now, .001)
-        label(canvas, 24, 40, "MAC / V2", GREEN, .86, 2)
+        label(canvas, 24, 40, self.title.replace("-", " / "), GREEN, .86, 2)
         label(canvas, 24, 63, "PANDA   /   MUJOCO", GRAY, .42)
         active = len(activity.working)
         fields = (

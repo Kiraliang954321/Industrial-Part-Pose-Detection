@@ -1,6 +1,6 @@
 # 项目文档索引
 
-虚拟路线见 [MAC-V2 启动与验证](handoff/robot-workcells/mac-v2-run.md)。保留[原始验收要求](handoff/robot-workcells/mac-v2.md)和 [V2 Agent 指令](handoff/robot-workcells/agent-start-v2.md)。
+虚拟路线见 [MAC-V3 演示与实验](handoff/robot-workcells/mac-v3-run.md)。V2 记录见 [运行指南](handoff/robot-workcells/mac-v2-run.md)和[原始要求](handoff/robot-workcells/mac-v2.md)。
 
 先按当前任务选目录，不按文档数量判断优先级。以下为 2026-12-10 整理后的入口；历史文件仍保持原路径。
 
@@ -8,6 +8,8 @@
 | --- | --- |
 | [handoff/robot-workcells/](handoff/robot-workcells/README.md) | 当前两条路线：实体自动取放、虚拟三臂协作、交接图及验收 |
 | [MAC-V1 启动与验证](handoff/robot-workcells/mac-v1.md) | 三 Panda 工位、RGB 判面、物理套轴、连续批次与实际验证 |
+| [MAC-V4 单件实验](handoff/robot-workcells/mac-v4.md) | 正交夹持、面向选路、观测偏差、交接前双目复核、接件臂独立套轴、齿轮双销装配与持轴座时序对照 |
+| [MAC-V3 启动与验证](handoff/robot-workcells/mac-v3-run.md) | [多视角 6D、堆叠、力控装配与调度配对证据](handoff/robot-workcells/mac-v3-extended.md) |
 | [MAC-V2 启动与验证](handoff/robot-workcells/mac-v2-run.md) | 随机混合件、翻转与侧立恢复、并发调度、物理套轴、验收统计和录像 |
 | [edge-runtime/](edge-runtime/README.md) | 泰山派/RKNN 实时视觉、Web、实拍训练和验证证据 |
 | [handoff/](handoff/README.md) | 历史仿真成果、环境、权重清单、冻结证据、复现方法 |

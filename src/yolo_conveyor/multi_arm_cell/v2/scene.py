@@ -244,7 +244,7 @@ class Cell(BaseCell):
         self.size = CAMERA_SIZE
         self.asset_root = audit_panda(assets)
         rng = np.random.default_rng(seed)
-        self.xml = _xml(self.asset_root, parts, rng, shaft_offset)
+        self.xml = self.build_xml(parts, rng, shaft_offset)
         self.model = mujoco.MjModel.from_xml_string(self.xml)
         self.data = mujoco.MjData(self.model)
         self.arms = {name: Gripper(self, name) for name in BASE_X}
@@ -261,6 +261,9 @@ class Cell(BaseCell):
         }}
         self.renderer = None
         self._initialize(parts, rng)
+
+    def build_xml(self, parts, rng, shaft_offset):
+        return _xml(self.asset_root, parts, rng, shaft_offset)
 
     def _initialize(self, parts, rng):
         for arm in self.arms.values():

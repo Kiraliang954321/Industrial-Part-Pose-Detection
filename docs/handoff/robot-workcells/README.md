@@ -3,12 +3,14 @@
 
 ## 分工与入口
 
-虚拟三臂当前入口为 [MAC-V2 启动与验证](mac-v2-run.md)。保留 [MAC-V2 原始需求](mac-v2.md)、[V2 开工指令](agent-start-v2.md)和 MAC-V1 独立基线。下图为早期概念布局，V2 实测坐标见运行记录。
+单件交接、调姿、观测扰动、交接前双目复核、R2 轴承套轴、齿轮双销装配、双臂联合装配与等时等待的配对研究见 [MAC-V4](mac-v4.md)。整线指标与单件独持指标分开报告。
+
+虚拟三臂当前入口为 [MAC-V3 启动与验证](mac-v3-run.md)。历史对照见 [MAC-V2](mac-v2-run.md)、[原始需求](mac-v2.md)和 [MAC-V1](mac-v1.md)。下图为早期概念布局。
 
 | 路线 | 负责人建议 | 目标 | 交付入口 |
 | --- | --- | --- | --- |
 | 实体单臂 | kun | 固定相机、桌面随机取件、识别确认、姿态纠正、正确卸货 | [实体实施指南](physical-single-arm.md) |
-| 虚拟三臂 | 同伴及其 Agent | 连续上料、独立识别、调整姿态、交接、实际模拟使用/预装配 | [MAC-V2 启动与验证](mac-v2-run.md) · [MAC-V1 基线](mac-v1.md) · [原始虚拟实施指南](virtual-three-arm.md) |
+| 虚拟三臂 | 同伴及其 Agent | 多视角 6D、逐层取件、复检纠正、并发交接、定向和力控装配 | [MAC-V3](mac-v3-run.md) · [扩展报告](mac-v3-extended.md) · [MAC-V2](mac-v2-run.md) · [MAC-V1](mac-v1.md) |
 | 虚拟 Agent 启动 | 同伴 | 直接按任务和验收矩阵开发 | [Agent 开工指令](agent-start.md) |
 
 ![虚拟三臂布局](workcell-layout.svg)

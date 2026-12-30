@@ -77,7 +77,7 @@ def timeline(path):
     longest = max(a["triple_intervals"], key=lambda t: t["duration_s"], default=None)
     canvas = np.full((918, 1776, 3), BG, np.uint8)
     mode = "PARALLEL" if config["parallel"] else "SERIAL"
-    label(canvas, 44, 55, "MAC / V2", GREEN, .98, 2)
+    label(canvas, 44, 55, config.get("version", "MAC-V2").replace("-", " / "), GREEN, .98, 2)
     label(canvas, 278, 55, f"{mode}     /     SEED {config['seed']}     /     {config['scenario'].upper()}",
           WHITE, .78, 2)
     label(canvas, 1190, 55, f"{summary['validated']} / {summary['planned']} VERIFIED"

@@ -22,6 +22,8 @@
 | A4 主动观察 | generate_active_pose.py、diagnose_active_pose.py、train_active_pose.py、validate_active_pose.py、freeze_active_pose.py、run_active_pose.py |
 | A5 键/销预插入 | reference_keyed_cell.py、freeze_keyed_cell.py、run_keyed_cell.py |
 | MAC-V1 三 Panda 协作 | run_multi_arm_cell.py（`--mode vision` / `reference`，`--headless` / `--viewer`） |
+| MAC-V4 单件交接 | [run_multi_arm_cell_v4.py](run_multi_arm_cell_v4.py) 执行 A/B/C 交接配对，[validate_multi_arm_cell_v4.py](validate_multi_arm_cell_v4.py) 注入供料观测误差，[run_multi_arm_cell_v4_direct.py](run_multi_arm_cell_v4_direct.py) 验证接件臂套轴，[validate_multi_arm_cell_v4_optics.py](validate_multi_arm_cell_v4_optics.py) 配对检验交接前双目复核，[run_multi_arm_cell_v4_gears.py](run_multi_arm_cell_v4_gears.py) 验证 R2 齿轮分度与双销装配，[run_multi_arm_cell_v4_cooperative.py](run_multi_arm_cell_v4_cooperative.py) 比较固定和 R3 悬空持轴座，[run_multi_arm_cell_v4_timing.py](run_multi_arm_cell_v4_timing.py) 比较等时等待和 R3 提前接近。见[运行指南](../docs/handoff/robot-workcells/mac-v4.md) |
+| MAC-V3 三维姿态与装配 | [run_multi_arm_cell_v3.py](run_multi_arm_cell_v3.py) 支持 `--scenario incline --datum`、`--scenario stack`、`--process` 工装、`--viewer`、`--record`、`--stills`。[validate_multi_arm_cell_v3.py](validate_multi_arm_cell_v3.py) 冻结并执行配对试验，见[运行指南](../docs/handoff/robot-workcells/mac-v3-run.md) |
 | MAC-V2 混合散件与三臂并发 | [run_multi_arm_cell_v2.py](run_multi_arm_cell_v2.py) 支持 `--viewer`、`--record`、`--parallel` 和 `--serial`。[validate_multi_arm_cell_v2.py](validate_multi_arm_cell_v2.py) 按 `freeze`、`run`、`report` 验证，[说明](../docs/handoff/robot-workcells/mac-v2-run.md) |
 | MAC-V2 离线图表 | [plot_multi_arm_cell_v2.py](plot_multi_arm_cell_v2.py) 只读已完成的验收记录，输出串并行对照、腕部传感曲线及实际识别帧 |
 | MAC-V2 光学复算 | [replay_multi_arm_cell_v2.py](replay_multi_arm_cell_v2.py) 从归档 RGB、相机标定和 R3 的 TCP 采样重建检测，不创建仿真世界 |

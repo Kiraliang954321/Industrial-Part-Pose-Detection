@@ -131,7 +131,7 @@ class Display:
         status = "PAUSED" if c.paused and not c.finished else self.status
         frame = self.panel.draw(self.flow, self.activity, status, c.speed)
         glfw.set_window_title(self.native.window,
-                              f"MAC-V2    {status}    |    Next seed {c.seed}   (R to restart)")
+                              f"{self.panel.title}    {status}    |    Next seed {c.seed}   (R to restart)")
         self.native.present(frame)
         self.next_draw = time.perf_counter() + .030
         c.dirty = False

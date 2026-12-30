@@ -2,6 +2,12 @@
 
 ## 当前工程路线（2026-12-15）
 
+[MAC-V4](docs/handoff/robot-workcells/mac-v4.md) 是独立的单件实验。复用 V3 场景与 V2 的 RGB、动作和物理时钟。`v4/handover.py` 负责观察、路线选择与双臂接触检查，`v4/study.py` 冻结场景、独立评分和核对配对状态。`sensitivity.py` 仅在供料观测输出注入偏差，`direct.py` 在独立模型的 B 台增加固定轴，分别监测 R2 进给与离线评价。`optics.py` 在 R1 松手前复核面向及横向偏差，`gears.py` 和 `cooperative.py` 分别处理固定工装和 R3 持轴座的双销装配，`timing.py` 比较等时等待与空手提前接近。上述单件实验不进入 V3 整线调度。
+
+[MAC-V3](docs/handoff/robot-workcells/mac-v3-run.md) 在 `multi_arm_cell/v3/` 组合 V2 的场景构造、单时钟、许可、控制与记录。`pose_scene` 只初始化自由零件和斜面，`pose` 从固定 RGB 估计轴线并执行复检纠正，`assembly` 增加双销定位、接触保护与独立配合评价，`schedule` 管理提前取件和交叉区，`suite` 预登记，`report` 离线审计。三版入口相互独立。
+
+`advanced_pose_scene` 构造支撑和层叠接触，`advanced_pose` 处理连续轮廓和遮挡后的重识别，`datum` 从光学印记求解 6D 并驱动 R2 分度。`mesh` 驱动带工件的主动轴并测量被动轮，`assembly_force` 实现 R3 腕力闭环，`joining` 构造浮动精密轴、弹性过盈芯轴和螺旋副。控制和独立评分路径见[扩展验证](docs/handoff/robot-workcells/mac-v3-extended.md)。
+
 [MAC-V2](docs/handoff/robot-workcells/mac-v2-run.md) 位于 `multi_arm_cell/v2/`。固定多视角 RGB 产生独立于任务编号的视觉轨迹，三个可恢复动作序列经资源调度和组合轨迹检查后，由一个物理时钟推进。相机采集和原生窗口在同一线程执行。独立评价接收事件、接触和真实几何，结果只写入证据及只读展示。V1 入口与运行方式保留。
 
 实体单臂与虚拟三臂独立。实体 `desktop_arm/` + `arm_station/` 使用 V3 串口、受监督 Web、离线模拟和实际视觉，真实自动运动门禁 CLOSED。MAC-V1 的 `multi_arm_cell/` 在同一个 MuJoCo 场景中驱动三台 Panda，使用固定 RGB、单槽许可、腕部反馈和独立几何评分完成轴承预定位。边缘 `edge_runtime/` 负责相机、RKNN 视觉和 Web。旧 `bearing_replay/`、`coarse_pose/` 是独立参考。详见 [MAC-V1 交付](docs/handoff/robot-workcells/mac-v1.md) 与 [源码索引](src/yolo_conveyor/README.md)。
