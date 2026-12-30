@@ -32,3 +32,6 @@ credentials*.json
 # Research paper PDFs and publisher full-text archive: local only
 /docs/references/pdfs/
 /docs/references/fulltext/
+
+# Local course manuscripts and author notes
+/docs/thesis/

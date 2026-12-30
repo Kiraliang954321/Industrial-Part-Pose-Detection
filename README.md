@@ -6,13 +6,17 @@
 
 ## 当前开发路线
 
-虚拟路线从 [MAC-V2 启动与验证](docs/handoff/robot-workcells/mac-v2-run.md) 进入。原始[实施与验收指南](docs/handoff/robot-workcells/mac-v2.md)保留，MAC-V1 可单独回归。
+虚拟路线从 [MAC-V3 运行指南与验证](docs/handoff/robot-workcells/mac-v3-run.md) 进入。MAC-V1、MAC-V2 保留独立入口。
 
-在当前 MuJoCo 代理场景下，正常单件完成 24/24，稳定侧立轴承完成 8/8。三个八件批次的串行与并发各完成 24/24，有效吞吐提升 72.95%，单件周期中位数从 73.03 增至 96.95 模拟秒。见[分组结果与证据摘要](docs/handoff/robot-workcells/mac-v2-results.json)。真实设备门禁仍为 CLOSED。
+MAC-V3 在两个固定种子的四件复杂场景中，每种策略均完成 8/8。当前串行、首版并行、优化并行吞吐量依次为 0.925、1.373、1.587 件/模拟分钟。优化后三臂同时持不同件运动的占比由 2.88% 提至 4.98%。见[扩展实验与截图](docs/handoff/robot-workcells/mac-v3-extended.md)。
+
+以下为 **MAC-V2 历史基线**。在当前 MuJoCo 代理场景下，正常单件完成 24/24，稳定侧立轴承完成 8/8。三个八件批次的串行与并发各完成 24/24，有效吞吐提升 72.95%，单件周期中位数从 73.03 增至 96.95 模拟秒。见[分组结果与证据摘要](docs/handoff/robot-workcells/mac-v2-results.json)。真实设备门禁仍为 CLOSED。
 
 | 路线 | 当前能力 / 下一步 | 开发入口 |
 | --- | --- | --- |
 | 实体单机械臂 | Arduino Nano V3、受监督 Web 操作、离线闭环已实现；下一步实际标定、自动抓取、纠正、卸货 | [桌面机械臂](desktop_arm/README.md) · [实体指南](docs/handoff/robot-workcells/physical-single-arm.md) |
+| 单件交接 MAC-V4 | R1 与 R2 台面中转、空中交接和按面向选路，另测观测偏差、交接前双目复核、R2 轴承套轴、齿轮双销装配与 R3 持轴座联合装配 | [仿真与配对实验](docs/handoff/robot-workcells/mac-v4.md) |
+| 虚拟三机械臂 MAC-V3 | 连续倾角、带光学标记的 6D、逐层取料、三臂校正、双销定位、齿轮传动、精密力控、过盈压装、螺纹旋合 | [演示与配对验证](docs/handoff/robot-workcells/mac-v3-run.md) |
 | 虚拟三机械臂 MAC-V2 | 固定多视角 RGB 从随机散件中选择法兰轴承和两种锥齿轮。三个 Panda 在同一物理时钟下并发上料、姿态纠正、圆轴预装与分类卸料 | [原生窗口、录像与验收](docs/handoff/robot-workcells/mac-v2-run.md) |
 | 虚拟三机械臂 MAC-V1 | 三台 Panda 共用一个 MuJoCo 世界，完成法兰轴承 RGB 上料、正反面纠正、缓冲交接、套轴与卸料 | [MAC-V1 启动与验证](docs/handoff/robot-workcells/mac-v1.md) · [工位布局](docs/handoff/robot-workcells/workcell-layout.svg) |
 | 边缘视觉 | 泰山派 RK3566 摄像头/RKNN/Web 运行时、历史实拍螺丝类开发与冲突拒绝；当前真实零件分类和标定仍需验证 | [边缘视觉入口](docs/edge-runtime/README.md) |
@@ -49,7 +53,7 @@
 | `synthetic/`、根模块 | 合成数据、单帧 OBB、标签、几何与决策基础 |
 | `simulation/`、`orientation/`、`line/`、`held/`、`held_recheck/` | 历史螺丝视觉与仿真闭环（冻结） |
 | `annular/`、`datum_pose/`、`pose_cell/`、`active_pose/`、`keyed_cell/` | 历史轴承/齿轮 A1–A5（冻结） |
-| `multi_arm_cell/`、`multi_arm_cell/v2/` | MAC-V1 回归基线和 MAC-V2 混合零件并发仿真，各有独立入口与评测 |
+| `multi_arm_cell/`、`v2/`、`v3/`、`v4/` | MAC-V1 至 V4 独立入口，共用 Panda 资产、运动学与经验证的控制组件 |
 
 完整逐目录、逐模块定位及运行入口见各级索引。任何新源码目录应同步更新本页和 [AGENTS.md](AGENTS.md)。
 
@@ -66,7 +70,8 @@ py -3.11 -m venv .venv
 
 - 实体控制台：双击 [desktop_arm/start_console.cmd](desktop_arm/start_console.cmd)，只在现场受监督条件下操作；先读 [安全与连接](desktop_arm/offline/supervised-web.md)。
 - 离线控制台：双击 [desktop_arm/start_offline.cmd](desktop_arm/start_offline.cmd)。不需要实体串口；具体权重和环境见 [离线运行](desktop_arm/offline/README.md)。
-- 观看虚拟三臂协作时，先准备 Panda 资产，在安装了仿真依赖的环境运行 `python scripts/run_multi_arm_cell_v2.py --scenario complex --count 8 --parallel --seed 8301 --viewer`，按 Space 开始。录像与批次对照见 [MAC-V2 启动与验证](docs/handoff/robot-workcells/mac-v2-run.md)。
+- 在已有仿真环境中运行 `python scripts/run_multi_arm_cell_v3.py --scenario complex --count 4 --parallel --seed 9301 --viewer`，按 Space 启动。环境和自动化验证见 [V3 指南](docs/handoff/robot-workcells/mac-v3-run.md)。
+- V2 回归可运行 `python scripts/run_multi_arm_cell_v2.py --scenario complex --count 8 --parallel --seed 8301 --viewer`。
 - [MAC-V1 基线](docs/handoff/robot-workcells/mac-v1.md)仍可通过 `python scripts/run_multi_arm_cell.py --mode vision --faces front,back,front --viewer` 单独启动。
 - 虚拟历史成果：打开 [docs/previews/index.html](docs/previews/index.html)，重跑前按 [历史交付](docs/handoff/README.md) 准备 Panda 资产与对应模型。
 - 泰山派：按 [边缘运行文档](docs/edge-runtime/README.md) 核对板端环境、模型及摄像头；不能假设旧地址或旧 profile 仍有效。
