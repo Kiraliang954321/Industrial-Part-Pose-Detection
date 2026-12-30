@@ -59,6 +59,9 @@ class Inspection:
         self.emit("frame", job, frame=self.frame, zone=zone, detections=[asdict(p) for p in detections])
         return detections
 
+    def priority(self, pose, job):
+        return min(pose.clearance or .04, .03), pose.quality
+
     def select(self, motion, job):
         frames = []
         rounds = []
@@ -71,7 +74,7 @@ class Inspection:
             track = [p for group in rounds for p in group if p.track == pose.track and p.pickable]
             if len(track) == 3 and consistent(track):
                 candidates.append(pose)
-        candidates.sort(key=lambda p: (min(p.clearance or .04, .03), p.quality), reverse=True)
+        candidates.sort(key=lambda p: self.priority(p, job), reverse=True)
         for selected in candidates:
             try:
                 point, rotation = grasp_plan(motion, selected)

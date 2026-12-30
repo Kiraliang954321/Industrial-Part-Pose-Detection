@@ -115,6 +115,12 @@ class Pipeline:
         self.unlock(arm.name, keys)
         self.state(job, "ORIENT" if zone == "I" else "APPLY", arm.name)
 
+    def _feed_height(self, selected):
+        return selected.xyz[2] - STATIONS["A"].z
+
+    def _feed_rotation(self, selected, rotation):
+        return DOWN
+
     def feed(self, job):
         motion = self.arms["R1"]
         job.started = self.now
@@ -137,8 +143,9 @@ class Pipeline:
         self.state(job, "R1_PICK", "A")
         yield from motion.pick(point, job.recipe, "A", rotation)
         self.state(job, "FEED", "R1")
-        height = selected.xyz[2] - STATIONS["A"].z
-        yield from motion.place(STATIONS["I"], job.recipe, "I", height=height)
+        height = self._feed_height(selected)
+        yield from motion.place(STATIONS["I"], job.recipe, "I",
+                                self._feed_rotation(selected, rotation), height=height)
         if selected.face == "side":
             yield from motion.settle(.65, "I_edge_settle")
         self.inspection.rescan(job, selected, before)
@@ -167,6 +174,10 @@ class Pipeline:
                     or not self.cell.supported("I")):
                 raise Uncertain("I: recovery or platen support unconfirmed")
             self.emit("recovered", job, frames=detected.frames)
+        yield from self._orient_flat(job, detected)
+
+    def _orient_flat(self, job, detected):
+        motion = self.arms["R2"]
         if detected.pose.face not in ("front", "back"):
             raise Uncertain("I: pose outside the flat grasp envelope")
         reject = job.recipe.name == self.reject_recipe
@@ -196,6 +207,10 @@ class Pipeline:
                 raise Uncertain("C: correction failed")
             yield from motion.pick(pose.xyz, job.recipe, "C")
             self.state(job, "TRANSFER", "R2")
+        yield from self._index_and_place(job, pose)
+
+    def _index_and_place(self, job, pose):
+        motion = self.arms["R2"]
         for _ in range(2):
             if aligned(pose, 1.5):
                 break
@@ -227,6 +242,14 @@ class Pipeline:
         self.emit("quarantined", job, dest=asdict(dest), reason=reason)
         self.state(job, "REJECTED", "Q")
 
+    _insert = staticmethod(insert)
+
+    def _seated(self, recipe, pose):
+        zone = recipe.fixture
+        return (pose.recipe == recipe.name and pose.face == "front"
+                and self.cell.supported(zone)
+                and np.linalg.norm(np.subtract(pose.xyz[:2], STATIONS[zone].xy)) <= .0016)
+
     def apply(self, job):
         motion = self.arms["R3"]
         recipe = job.recipe
@@ -246,14 +269,12 @@ class Pipeline:
         def log(event, **fields):
             self.emit(event, job, arm="R3", **fields)
 
-        released = yield from insert(motion, recipe, offset, recheck, log)
+        released = yield from self._insert(motion, recipe, offset, recheck, log)
         if not released:
             yield from self.isolate(job, motion, f"{zone}: spindle blocked")
             return
         seated = yield from self.inspection.observe(motion, job, zone)
-        if (seated.pose.recipe != recipe.name or seated.pose.face != "front"
-                or not self.cell.supported(zone)
-                or np.linalg.norm(np.subtract(seated.pose.xyz[:2], STATIONS[zone].xy)) > .0016):
+        if not self._seated(recipe, seated.pose):
             raise Uncertain(f"{zone}: seating unconfirmed")
         self.state(job, "SEATED", zone)
         self.emit("assembly", job, zone=zone, recipe=recipe.name)

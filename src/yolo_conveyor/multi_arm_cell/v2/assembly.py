@@ -48,7 +48,8 @@ def offset_in_tool(arm, held):
     return offset
 
 
-def insert(motion, recipe, offset, recheck, emit):
+def insert(motion, recipe, offset, recheck, emit, *, entry_clearance=ENTRY_CLEARANCE,
+           guard_factory=ContactGuard):
     zone = recipe.fixture
     station = STATIONS[zone]
     nominal = np.array([*station.xy, station.z + recipe.height / 2 + .0006])
@@ -66,10 +67,10 @@ def insert(motion, recipe, offset, recheck, emit):
     above = goal + [0., 0., HOLD_HEIGHT]
     emit("compensation", first_m=offset.tolist(), entry_m=recent.tolist(), target=goal.tolist())
     yield from motion.move(above, stage=f"{zone}_align", linear=True)
-    yield from motion.move(goal + [0., 0., ENTRY_CLEARANCE], stage=f"{zone}_preinsert",
+    yield from motion.move(goal + [0., 0., entry_clearance], stage=f"{zone}_preinsert",
                            linear=True, duration=.65)
     yield from motion.settle(.25, f"{zone}_tare")
-    guard = ContactGuard(motion, emit)
+    guard = guard_factory(motion, emit)
     # Bound the commanded travel during a 100 ms servo lag plus the 12 ms
     # force filter to <0.1 mm. Both scheduling policies use the same feed.
     yield from motion.move(goal, stage=f"{zone}_insert", feed_m_s=FEED_M_S,
